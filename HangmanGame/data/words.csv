@@ -1,0 +1,49 @@
+word,category,difficulty,hint
+LOOP,Programming,Easy,Control structure that repeats a block of commands
+CODE,Programming,Easy,Instructions written in a programming language
+CHAR,Programming,Easy,Primitive C++ type that holds a single symbol
+BOOL,Programming,Easy,Logical type storing only true or false
+ARRAY,Programming,Easy,Indexed collection of elements of the same type
+STRING,Programming,Medium,Sequence of characters provided by the <string> header
+SWITCH,Programming,Medium,Multi-way branching statement using case labels
+POINTER,Programming,Medium,Variable that stores the memory address of another object
+STREAM,Programming,Medium,Abstraction used by iostream and fstream for I/O
+STRUCT,Programming,Medium,User-defined type grouping related public fields
+COMPILER,Programming,Hard,Translates C++ source code into machine object files
+REFERENCE,Programming,Hard,Alias bound permanently to an existing variable
+NAMESPACE,Programming,Hard,Named scope such as std preventing identifier clashes
+EXCEPTION,Programming,Hard,Runtime error signal caught with try and catch
+SORT,Algorithms,Easy,Process of arranging data into a chosen order
+SWAP,Algorithms,Easy,Exchanging the values of two variables
+PATH,Algorithms,Easy,Sequence of connected vertices and edges in a graph
+SEARCH,Algorithms,Easy,Algorithm that locates a target value or returns -1
+BUBBLE,Algorithms,Medium,Simple sort that compares and swaps adjacent neighbors
+BINARY,Algorithms,Medium,O(log n) search that halves a sorted interval each step
+LINEAR,Algorithms,Medium,Sequential scan suitable for unsorted arrays
+GREEDY,Algorithms,Medium,Strategy that picks the locally optimal step first
+DIJKSTRA,Algorithms,Hard,Shortest-path algorithm for non-negative edge weights
+RECURSION,Algorithms,Hard,Technique where a function calls itself toward a base case
+MERGESORT,Algorithms,Hard,Stable O(n log n) divide-and-conquer sorting algorithm
+INSERTION,Algorithms,Hard,Stable sort that shifts larger items right before placing key
+NODE,Data Structures,Easy,Building block holding data and links in lists or trees
+TREE,Data Structures,Easy,Connected acyclic graph organized in a hierarchy
+ROOT,Data Structures,Easy,Topmost vertex of a tree with no parent
+LEAF,Data Structures,Easy,Tree node that has no child nodes
+STACK,Data Structures,Medium,LIFO data structure supporting push, pop, and top
+QUEUE,Data Structures,Medium,FIFO data structure adding at rear and removing at front
+GRAPH,Data Structures,Medium,Structure G = (V, E) modeling arbitrary connections
+VECTOR,Data Structures,Medium,Resizable dynamic array from the C++ standard library
+BUCKET,Data Structures,Medium,Indexed slot inside a hash table's underlying array
+MATRIX,Data Structures,Medium,Two-dimensional grid representing rows and columns
+COLLISION,Data Structures,Hard,Event where two distinct keys hash to the same bucket
+HASHTABLE,Data Structures,Hard,Associative key-value table with average O(1) lookup
+ADJACENCY,Data Structures,Hard,List or matrix encoding which graph vertices connect
+JAPAN,Countries,Easy,Island nation in East Asia famous for Tokyo
+ITALY,Countries,Easy,Boot-shaped European country with capital Rome
+SPAIN,Countries,Easy,Iberian nation whose capital is Madrid
+BRAZIL,Countries,Medium,Largest country in South America
+CANADA,Countries,Medium,North American country with a maple leaf flag
+NORWAY,Countries,Medium,Scandinavian nation known for deep coastal fjords
+KAZAKHSTAN,Countries,Hard,World's largest landlocked nation in Central Asia
+SWITZERLAND,Countries,Hard,Alpine federation famous for precision engineering
+PORTUGAL,Countries,Hard,Westernmost country of mainland Europe, capital Lisbon

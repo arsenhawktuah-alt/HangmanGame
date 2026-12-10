@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120">
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/></marker>
+  </defs>
+  <rect width="900" height="1120" fill="#F8FAFC"/>
+  <rect x="24" y="18" width="852" height="98" rx="12" fill="#1E293B" stroke="#4F46E5" stroke-width="2"/>
+  <text x="44" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">FLOWCHART №1 — CAFE ORDER PROCESSING &amp; DISCOUNT ALGORITHM</text>
+  <text x="44" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#A5B4FC">Students: Yerakhan Arsen, Bayanbaev Olzhas   |   Instructor: Maken Marzhan   |   UIB   |   Topic №4: Cafe (Practical Assignment-1)</text>
+  <text x="44" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="9.7" fill="#CBD5E1">Task: Read a customer cafe order (items and quantities), accumulate subtotal, apply a 10% loyalty/bulk discount if eligible, add 10% service charge, process payment, and print receipt.</text>
+  <rect x="360" y="142" width="180" height="46" rx="23" fill="#4F46E5" stroke="#312E81" stroke-width="2.2"/>
+  <text x="450" y="169.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">START</text>
+  <rect x="305" y="216" width="290" height="48" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="450" y="237.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#1E1B4B">Initialize subtotal = 0.0, itemCount = 0</text><text x="450" y="250.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#1E1B4B">Load cafe menu prices array</text>
+  <polygon points="336,292 580,292 564,336 320,336" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="450" y="317.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#1E3A8A">Display Cafe Menu &amp; Prices</text>
+  <polygon points="316,364 600,364 584,412 300,412" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="450" y="385.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#1E3A8A">Input: itemCode (1–5) and quantity</text><text x="450" y="398.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#1E3A8A">(or 0 to finish ordering)</text>
+  <polygon points="450,438 555,472 450,506 345,472" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="450" y="469.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#78350F">itemCode == 0</text><text x="450" y="482.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#78350F">(finish)?</text>
+  <polygon points="450,534 560,568 450,602 340,568" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="450" y="565.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#78350F">Valid item AND</text><text x="450" y="578.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#78350F">quantity &gt; 0?</text>
+  <polygon points="651,546 845,546 829,590 635,590" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="740" y="565.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#7F1D1D">Display 'Invalid input'</text><text x="740" y="578" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#7F1D1D">Prompt again</text>
+  <rect x="290" y="630" width="320" height="48" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="450" y="651.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#0F172A">subtotal += price[itemCode] × quantity</text><text x="450" y="664.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#0F172A">itemCount += quantity</text>
+  <polygon points="450,704 555,737 450,770 345,737" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="450" y="734.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#78350F">Add another</text><text x="450" y="747.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#78350F">item?</text>
+  <polygon points="203,704 291,737 203,770 115,737" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="203" y="734.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#78350F">itemCount</text><text x="203" y="747.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#78350F">== 0?</text>
+  <polygon points="119,932 303,932 287,976 103,976" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="203" y="957.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#7F1D1D">Print 'Order Cancelled'</text>
+  <polygon points="450,798 570,832 450,866 330,832" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="450" y="829.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#78350F">subtotal &gt;= 5000 KZT</text><text x="450" y="842" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#78350F">OR loyalty card?</text>
+  <rect x="628" y="810" width="212" height="44" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+  <text x="734" y="835.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#064E3B">discount = subtotal × 0.10</text>
+  <rect x="285" y="896" width="330" height="48" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="450" y="917.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="500" fill="#1E1B4B">serviceFee = (subtotal − discount) × 0.10</text><text x="450" y="929.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="500" fill="#1E1B4B">total = subtotal − discount + serviceFee</text>
+  <polygon points="321,972 595,972 579,1020 305,1020" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="450" y="993.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#1E3A8A">Input payment &amp; confirm</text><text x="450" y="1006.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#1E3A8A">Print itemized cafe receipt</text>
+  <rect x="360" y="1048" width="180" height="46" rx="23" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.2"/>
+  <text x="450" y="1075.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">END</text>
+  <polyline points="450,188 450,216" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="450,264 450,292" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="450,336 450,364" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="450,412 450,438" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="345,472 203,472 203,704" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrIndigo)"/>
+  <rect x="260" y="450" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#4F46E5" stroke-width="0.8"/>
+  <text x="275" y="463" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#4F46E5">Yes</text>
+  <polyline points="450,506 450,534" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <rect x="456" y="509" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="0.8"/>
+  <text x="470" y="522" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155">No</text>
+  <polyline points="560,568 635,568" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="582" y="546" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.8"/>
+  <text x="596" y="559" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">No</text>
+  <polyline points="740,546 740,388 600,388" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <polyline points="450,602 450,630" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="457" y="605" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="472" y="618" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">Yes</text>
+  <polyline points="450,678 450,704" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="555,737 862,737 862,388 600,388" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrIndigo)"/>
+  <rect x="685" y="715" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#4F46E5" stroke-width="0.8"/>
+  <text x="700" y="728" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#4F46E5">Yes</text>
+  <polyline points="450,770 450,798" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <rect x="456" y="773" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="0.8"/>
+  <text x="470" y="786" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155">No</text>
+  <polyline points="203,770 203,932" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="209" y="840" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.8"/>
+  <text x="224" y="853" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">Yes</text>
+  <polyline points="291,737 322,737 322,832 330,832" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="292" y="770" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="306" y="783" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">No</text>
+  <polyline points="203,976 203,1071 360,1071" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <polyline points="570,832 628,832" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="583" y="810" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="598" y="823" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">Yes</text>
+  <polyline points="734,854 734,920 615,920" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <polyline points="450,866 450,896" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <rect x="455.5" y="870" width="49" height="18" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="0.8"/>
+  <text x="480" y="883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155">No (0)</text>
+  <polyline points="450,944 450,972" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="450,1020 450,1048" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+</svg>

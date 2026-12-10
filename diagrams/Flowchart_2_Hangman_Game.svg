@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1540" viewBox="0 0 1120 1540">
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/></marker>
+  </defs>
+  <rect width="1120" height="1540" fill="#F8FAFC"/>
+  <rect x="24" y="18" width="1072" height="98" rx="12" fill="#1E293B" stroke="#4F46E5" stroke-width="2"/>
+  <text x="44" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">FLOWCHART №2 — HANGMAN: ALGORITHMIC EDITION (MAIN GAME ALGORITHM)</text>
+  <text x="44" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#A5B4FC">Students: Yerakhan Arsen, Bayanbaev Olzhas   |   Instructor: Maken Marzhan   |   UIB   |   Course: Algorithmization and Programming in C++</text>
+  <text x="44" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="9.7" fill="#CBD5E1">Task: Represent the actual C++/CLI Windows Forms gameplay logic: initialization, menu routing, turn loop, hash-table lookup, FIFO hints, LIFO undo, win/loss check, and file persistence.</text>
+  <rect x="450" y="138" width="180" height="46" rx="23" fill="#4F46E5" stroke="#312E81" stroke-width="2.2"/>
+  <text x="540" y="165.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">START</text>
+  <rect x="355" y="210" width="370" height="54" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+  <line x1="367" y1="210" x2="367" y2="264" stroke="#4338CA" stroke-width="1.8"/>
+  <line x1="713" y1="210" x2="713" y2="264" stroke="#4338CA" stroke-width="1.8"/>
+  <text x="540" y="234.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#1E1B4B">Initialize GameEngine()</text><text x="540" y="247.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#1E1B4B">LoadSettings(), LoadWords(), LoadRecords(), LoadBinaryStats()</text>
+  <polygon points="381,290 715,290 699,340 365,340" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="540" y="312.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#1E3A8A">Display MainMenuForm</text><text x="540" y="325.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#1E3A8A">(Player Name, Active Preset, Binary Lifetime Stats)</text>
+  <polygon points="411,364 685,364 669,406 395,406" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="540" y="388.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#1E3A8A">Input: Select Menu Action</text>
+  <polygon points="540,430 640,463 540,496 440,463" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="540" y="460" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#78350F">Exit</text><text x="540" y="473.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#78350F">selected?</text>
+  <rect x="745" y="441" width="205" height="44" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="847.5" y="460.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#7F1D1D">AppendLog('Closed')</text><text x="847.5" y="473" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#7F1D1D">Exit Application</text>
+  <rect x="980" y="441" width="108" height="44" rx="22" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.2"/>
+  <text x="1034" y="467.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">END</text>
+  <polygon points="540,522 650,556 540,590 430,556" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="540" y="553" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#78350F">New Game</text><text x="540" y="566.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#78350F">selected?</text>
+  <rect x="112" y="528" width="240" height="56" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+  <line x1="124" y1="528" x2="124" y2="584" stroke="#7E22CE" stroke-width="1.8"/>
+  <line x1="340" y1="528" x2="340" y2="584" stroke="#7E22CE" stroke-width="1.8"/>
+  <text x="232" y="553.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="500" fill="#3B0764">Open Selected Modal Form:</text><text x="232" y="565.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="500" fill="#3B0764">Rules / Settings / Records / Inspector</text>
+  <polygon points="540,616 655,650 540,684 425,650" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="540" y="647" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#78350F">Player name</text><text x="540" y="660.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#78350F">non-empty?</text>
+  <polygon points="146,628 345,628 329,672 130,672" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="237.5" y="653.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#7F1D1D">Display Warning Dialog</text>
+  <rect x="335" y="712" width="410" height="58" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+  <line x1="347" y1="712" x2="347" y2="770" stroke="#4338CA" stroke-width="1.8"/>
+  <line x1="733" y1="712" x2="733" y2="770" stroke="#4338CA" stroke-width="1.8"/>
+  <text x="540" y="738.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="500" fill="#1E1B4B">StartGame() &amp; ResetGame(): PickRandomWordIndex() (do-while),</text><text x="540" y="750.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="500" fill="#1E1B4B">PopulateHintQueue(), Clear MoveStack &amp; LetterHashTable, Start Timer</text>
+  <polygon points="336,798 760,798 744,850 320,850" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="540" y="821.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="500" fill="#1E3A8A">Display GameForm: GDI+ Gallows, Masked Word Tiles,</text><text x="540" y="833" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="500" fill="#1E3A8A">2D QWERTY Keyboard, Score, Lives, Timer, Linked-List Log</text>
+  <polygon points="381,876 715,876 699,920 365,920" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="540" y="901.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#1E3A8A">Read Event: Key/Click A–Z, Hint, Undo, Pause, or 1s Tick</text>
+  <polygon points="175,952 250,983 175,1014 100,983" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="175" y="980.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#78350F">Pause / Esc</text><text x="175" y="992.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#78350F">or Timer?</text>
+  <rect x="92" y="1044" width="166" height="48" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="175" y="1065.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="500" fill="#0F172A">TogglePause() OR</text><text x="175" y="1077.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="500" fill="#0F172A">UpdateTimerTick()</text>
+  <polygon points="359,952 432,983 359,1014 286,983" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="359" y="980.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#78350F">Hint (F1) or</text><text x="359" y="992.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#78350F">Undo (Ctrl+Z)?</text>
+  <rect x="270" y="1044" width="176" height="48" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+  <line x1="282" y1="1044" x2="282" y2="1092" stroke="#7E22CE" stroke-width="1.8"/>
+  <line x1="434" y1="1044" x2="434" y2="1092" stroke="#7E22CE" stroke-width="1.8"/>
+  <text x="358" y="1065.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="500" fill="#3B0764">Dequeue HintQueue (-25)</text><text x="358" y="1076.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="500" fill="#3B0764">or Pop MoveStack (-15)</text>
+  <polygon points="555,950 648,983 555,1016 462,983" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="555" y="980.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.9" font-weight="700" fill="#78350F">Letter in</text><text x="555" y="992.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.9" font-weight="700" fill="#78350F">HashTable? O(1)</text>
+  <polygon points="704,961 866,961 850,1005 688,1005" fill="#FEF9C3" stroke="#A16207" stroke-width="2"/>
+  <text x="777" y="980.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="500" fill="#713F12">Show 'Already Used'</text><text x="777" y="992.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="500" fill="#713F12">(no penalty)</text>
+  <rect x="458" y="1042" width="260" height="52" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="588" y="1065.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#0F172A">Push MoveSnapshot to MoveStack;</text><text x="588" y="1077.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#0F172A">Linear scan secret word for matches</text>
+  <polygon points="588,1118 681,1150 588,1182 495,1150" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="588" y="1147.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#78350F">Matches</text><text x="588" y="1160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#78350F">found &gt; 0?</text>
+  <rect x="252" y="1126" width="206" height="50" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+  <text x="355" y="1148.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#064E3B">HashTable.Insert(ch, +1)</text><text x="355" y="1160.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#064E3B">streak++; CalculateScore(hit)</text>
+  <rect x="722" y="1126" width="212" height="50" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="828" y="1148.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#7F1D1D">HashTable.Insert(ch, -1)</text><text x="828" y="1160.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#7F1D1D">errors++; streak=0; Score -= 10</text>
+  <rect x="445" y="1204" width="286" height="38" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="588" y="1226.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="500" fill="#0F172A">AppendMoveLog() to Singly Linked List</text>
+  <polygon points="588,1264 724,1298 588,1332 452,1298" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="588" y="1295.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.7" font-weight="700" fill="#78350F">CountRemainingLettersRec()</text><text x="588" y="1307.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.7" font-weight="700" fill="#78350F">== 0?</text>
+  <rect x="122" y="1272" width="260" height="52" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+  <line x1="134" y1="1272" x2="134" y2="1324" stroke="#059669" stroke-width="1.8"/>
+  <line x1="370" y1="1272" x2="370" y2="1324" stroke="#059669" stroke-width="1.8"/>
+  <text x="252" y="1295.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#064E3B">state = Victory; +Time &amp; Life Bonus</text><text x="252" y="1307.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#064E3B">WordBST.Insert(word); SaveResult()</text>
+  <polygon points="588,1356 724,1390 588,1424 452,1390" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="588" y="1387.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#78350F">errors &gt;= maxErrors</text><text x="588" y="1399.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#78350F">OR timer == 0?</text>
+  <rect x="762" y="1364" width="252" height="52" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <line x1="774" y1="1364" x2="774" y2="1416" stroke="#DC2626" stroke-width="1.8"/>
+  <line x1="1002" y1="1364" x2="1002" y2="1416" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="888" y="1387.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#7F1D1D">state = Defeat; SaveResult()</text><text x="888" y="1399.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#7F1D1D">(records.csv, stats.bin, game.log)</text>
+  <polygon points="276,1456 580,1456 564,1504 260,1504" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="420" y="1477.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#1E3A8A">Display ResultForm (Outcome, Word,</text><text x="420" y="1489.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#1E3A8A">Score, Grade, Accuracy, Play Again)</text>
+  <polygon points="745,1448 838,1480 745,1512 652,1480" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="745" y="1477.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#78350F">Play Again</text><text x="745" y="1490" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#78350F">selected?</text>
+  <rect x="868" y="1436" width="228" height="86" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="880" y="1454" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#1E293B">ISO 5807 LEGEND</text>
+  <rect x="880" y="1462" width="26" height="12" rx="6" fill="#4F46E5"/><text x="914" y="1472" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">Terminator (Start / End)</text>
+  <polygon points="884,1480 906,1480 902,1492 880,1492" fill="#DBEAFE" stroke="#1D4ED8"/><text x="914" y="1490" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">Input / Output (Form)</text>
+  <polygon points="893,1497 906,1504 893,1511 880,1504" fill="#FEF3C7" stroke="#B45309"/><text x="914" y="1508" font-family="Segoe UI, Arial" font-size="9.5" fill="#334155">Decision   |   Double-bar = Method</text>
+  <polyline points="540,184 540,210" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="540,264 540,290" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="540,340 540,364" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="540,406 540,430" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="640,463 745,463" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="675" y="441" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.8"/>
+  <text x="690" y="454" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">Yes</text>
+  <polyline points="950,463 980,463" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <polyline points="540,496 540,522" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <rect x="546" y="498" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="0.8"/>
+  <text x="560" y="511" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155">No</text>
+  <polyline points="430,556 352,556" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrIndigo)"/>
+  <rect x="378" y="534" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#4F46E5" stroke-width="0.8"/>
+  <text x="392" y="547" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#4F46E5">No</text>
+  <polyline points="112,556 46,556 46,315 365,315" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrIndigo)"/>
+  <rect x="47" y="420" width="42" height="18" rx="4" fill="#F8FAFC" stroke="#4F46E5" stroke-width="0.8"/>
+  <text x="68" y="433" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#4F46E5">Close</text>
+  <polyline points="540,590 540,616" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="547" y="592" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="562" y="605" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">Yes</text>
+  <polyline points="425,650 345,650" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="372" y="628" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.8"/>
+  <text x="386" y="641" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">No</text>
+  <polyline points="130,650 46,650 46,315" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <polyline points="540,684 540,712" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="547" y="687" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="562" y="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">Yes</text>
+  <polyline points="540,770 540,798" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="540,850 540,876" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="540,920 540,934 175,934 175,952" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <rect x="245" y="914" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="0.8"/>
+  <text x="260" y="927" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155">Sys</text>
+  <polyline points="540,920 540,934 359,934 359,952" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <rect x="397" y="914" width="36" height="18" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="0.8"/>
+  <text x="415" y="927" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155">Tool</text>
+  <polyline points="540,920 555,920 555,950" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrIndigo)"/>
+  <rect x="570" y="924" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#4F46E5" stroke-width="0.8"/>
+  <text x="585" y="937" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#4F46E5">A–Z</text>
+  <polyline points="175,1014 175,1044" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="180" y="1018" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="195" y="1031" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">Yes</text>
+  <polyline points="175,1092 175,1232 588,1232 588,1264" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="359,1014 359,1044" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="364" y="1018" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="379" y="1031" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">Yes</text>
+  <polyline points="359,1092 359,1106 78,1106 78,824 320,824" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrIndigo)"/>
+  <polyline points="648,983 688,983" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="653" y="961" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.8"/>
+  <text x="668" y="974" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">Yes</text>
+  <polyline points="866,983 1060,983 1060,824 760,824" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="555,1016 555,1042" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="561" y="1018" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="575" y="1031" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">No</text>
+  <polyline points="588,1094 588,1118" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="495,1150 458,1150" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="461" y="1128" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="476" y="1141" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">Yes</text>
+  <polyline points="681,1150 722,1150" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="686" y="1128" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.8"/>
+  <text x="700" y="1141" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">No</text>
+  <polyline points="355,1176 355,1223 445,1223" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <polyline points="828,1176 828,1223 731,1223" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <polyline points="588,1242 588,1264" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="452,1298 382,1298" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="403" y="1276" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="418" y="1289" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">Yes</text>
+  <polyline points="588,1332 588,1356" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <rect x="594" y="1333" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="0.8"/>
+  <text x="608" y="1346" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155">No</text>
+  <polyline points="724,1390 762,1390" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="727" y="1368" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.8"/>
+  <text x="742" y="1381" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">Yes</text>
+  <polyline points="588,1424 588,1438 1060,1438 1060,824 760,824" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrIndigo)"/>
+  <rect x="954.5" y="1417" width="101" height="18" rx="4" fill="#F8FAFC" stroke="#4F46E5" stroke-width="0.8"/>
+  <text x="1005" y="1430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#4F46E5">No (Next Turn)</text>
+  <polyline points="252,1324 252,1480 260,1480" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <polyline points="888,1416 888,1430 420,1430 420,1456" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <polyline points="580,1480 652,1480" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <polyline points="745,1512 745,1528 62,1528 62,741 335,741" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="385" y="1508" width="30" height="18" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="0.8"/>
+  <text x="400" y="1521" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">Yes</text>
+  <polyline points="652,1462 618,1462 618,1518 30,1518 30,315 365,315" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="126" y="1496" width="28" height="18" rx="4" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.8"/>
+  <text x="140" y="1509" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">No</text>
+</svg>

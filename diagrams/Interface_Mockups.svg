@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="680" viewBox="0 0 1080 680">
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/></marker>
+  </defs>
+  <rect width="1080" height="680" fill="#F8FAFC"/>
+  <rect x="24" y="18" width="1032" height="88" rx="12" fill="#1E293B" stroke="#4F46E5" stroke-width="2"/>
+  <text x="44" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">INTERFACE DESIGN — LOW-FIDELITY WIREFRAME MOCKUPS</text>
+  <text x="44" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#A5B4FC">Section 7.3 &amp; Appendix C  |  Planned Layout of Primary Windows Forms Screens</text>
+  <text x="44" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="9.7" fill="#CBD5E1">Prepared to enforce visual hierarchy, clear spacing, consistent dark-slate palette, and zero overlapping controls across all forms.</text>
+  <rect x="28" y="128" width="320" height="250" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <rect x="28" y="128" width="320" height="24" rx="4" fill="#1E293B"/>
+  <text x="38" y="144" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#FFFFFF">1. MainMenuForm (820 × 600)</text>
+  <circle cx="336" cy="140" r="4" fill="#EF4444"/>
+  <rect x="46" y="164" width="284" height="58" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="188" y="190.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="500" fill="#0F172A">Banner Image (banner.png)</text><text x="188" y="201.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="500" fill="#0F172A">Gallows Icon + HANGMAN Tiles</text>
+  <rect x="46" y="230" width="132" height="32" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+  <text x="112" y="248.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Player Name Input</text>
+  <rect x="186" y="230" width="144" height="32" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="258" y="248.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Active Preset Badge</text>
+  <rect x="46" y="268" width="284" height="18" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="188" y="279.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="500" fill="#0F172A">Lifetime Stats Strip (stats.bin)</text>
+  <rect x="86" y="293" width="204" height="26" rx="4" fill="#C7D2FE" stroke="#4338CA" stroke-width="1.2"/>
+  <text x="188" y="309.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="500" fill="#0F172A">[ New Game ] (Primary CTA)</text>
+  <rect x="86" y="325" width="98" height="20" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
+  <text x="135" y="337.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">Records</text>
+  <rect x="192" y="325" width="98" height="20" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="241" y="337.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">Rules</text>
+  <rect x="86" y="350" width="98" height="20" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+  <text x="135" y="362.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">Settings</text>
+  <rect x="192" y="350" width="98" height="20" rx="4" fill="#F3E8FF" stroke="#7E22CE" stroke-width="1.2"/>
+  <text x="241" y="362.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">Inspector</text>
+  <rect x="296" y="350" width="38" height="20" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="315" y="362.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="500" fill="#0F172A">Exit</text>
+  <rect x="378" y="128" width="324" height="250" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <rect x="378" y="128" width="324" height="24" rx="4" fill="#1E293B"/>
+  <text x="388" y="144" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#FFFFFF">2. GameForm (980 × 646)</text>
+  <circle cx="690" cy="140" r="4" fill="#EF4444"/>
+  <rect x="386" y="156" width="308" height="24" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/>
+  <text x="540" y="170.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="500" fill="#0F172A">HUD: Player | Score | Lives | 01:45 | Pause | New | Menu</text>
+  <rect x="388" y="188" width="106" height="156" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
+  <text x="441" y="248.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">GDI+ Gallows</text><text x="441" y="258.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">&amp; Stick Figure</text><text x="441" y="268.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">Canvas</text><text x="441" y="278.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">(5 / 6 / 8 stages)</text><text x="441" y="289" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">+ Life Pips</text>
+  <rect x="502" y="188" width="190" height="36" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="597" y="209.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="500" fill="#0F172A">Word Tiles:  P _ I N T _ R</text>
+  <rect x="502" y="230" width="190" height="18" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
+  <text x="597" y="241.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="500" fill="#0F172A">Color Feedback Pill (Hit / Miss)</text>
+  <rect x="502" y="254" width="190" height="24" rx="4" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.2"/>
+  <text x="597" y="264" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="500" fill="#0F172A">Dequeued Clue Text</text><text x="597" y="273.1" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="500" fill="#0F172A">Wrong Letters List</text>
+  <rect x="502" y="284" width="190" height="38" rx="4" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>
+  <text x="597" y="300.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">3-Row QWERTY Keyboard</text><text x="597" y="310.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">(2D char array[3][10])</text>
+  <rect x="502" y="326" width="60" height="18" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+  <text x="532" y="337.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="500" fill="#0F172A">Hint (Q)</text>
+  <rect x="566" y="326" width="60" height="18" rx="4" fill="#CFFAFE" stroke="#0E7490" stroke-width="1.2"/>
+  <text x="596" y="337.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="500" fill="#0F172A">Undo (S)</text>
+  <rect x="630" y="326" width="62" height="18" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="661" y="337.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="500" fill="#0F172A">Reset | Algo</text>
+  <rect x="388" y="350" width="304" height="20" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="540" y="362.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="500" fill="#0F172A">Bottom Bar: Linked-List Recursive Move Log</text>
+  <rect x="732" y="128" width="320" height="250" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <rect x="732" y="128" width="320" height="24" rx="4" fill="#1E293B"/>
+  <text x="742" y="144" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#FFFFFF">3. ResultForm (580 × 505)</text>
+  <circle cx="1040" cy="140" r="4" fill="#EF4444"/>
+  <rect x="864" y="162" width="56" height="44" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
+  <text x="892" y="186.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Badge PNG</text>
+  <rect x="782" y="212" width="220" height="24" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="892" y="227.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#0F172A">VICTORY! / GAME OVER</text>
+  <rect x="762" y="244" width="260" height="36" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="892" y="259.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Secret Word Revealed</text><text x="892" y="270" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">+ Dictionary Clue</text>
+  <rect x="762" y="286" width="82" height="24" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+  <text x="803" y="300.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Score</text>
+  <rect x="851" y="286" width="82" height="24" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
+  <text x="892" y="300.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Grade</text>
+  <rect x="940" y="286" width="82" height="24" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="981" y="300.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Accuracy</text>
+  <rect x="762" y="315" width="82" height="22" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="803" y="328.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="500" fill="#0F172A">Errors</text>
+  <rect x="851" y="315" width="82" height="22" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="892" y="328.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="500" fill="#0F172A">Time (s)</text>
+  <rect x="940" y="315" width="82" height="22" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="981" y="328.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="500" fill="#0F172A">Difficulty</text>
+  <rect x="762" y="346" width="82" height="22" rx="4" fill="#C7D2FE" stroke="#4338CA" stroke-width="1.2"/>
+  <text x="803" y="359.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Play Again</text>
+  <rect x="851" y="346" width="82" height="22" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
+  <text x="892" y="359.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Records</text>
+  <rect x="940" y="346" width="82" height="22" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/>
+  <text x="981" y="359.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Main Menu</text>
+  <rect x="28" y="402" width="320" height="248" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <rect x="28" y="402" width="320" height="24" rx="4" fill="#1E293B"/>
+  <text x="38" y="418" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#FFFFFF">4. RecordsForm (900 × 595)</text>
+  <circle cx="336" cy="414" r="4" fill="#EF4444"/>
+  <rect x="44" y="438" width="288" height="22" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/>
+  <text x="188" y="451.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="500" fill="#0F172A">KPI Strip: Total | Wins | Best | Min | Avg</text>
+  <rect x="44" y="466" width="108" height="24" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="98" y="480.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="500" fill="#0F172A">Sort Dropdown (5)</text>
+  <rect x="157" y="466" width="64" height="24" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+  <text x="189" y="480.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="500" fill="#0F172A">Search Box</text>
+  <rect x="225" y="466" width="52" height="24" rx="4" fill="#C7D2FE" stroke="#4338CA" stroke-width="1.2"/>
+  <text x="251" y="480.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="500" fill="#0F172A">Linear</text>
+  <rect x="281" y="466" width="51" height="24" rx="4" fill="#CFFAFE" stroke="#0E7490" stroke-width="1.2"/>
+  <text x="306.5" y="480.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="500" fill="#0F172A">Binary</text>
+  <rect x="44" y="498" width="288" height="108" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="1.2"/>
+  <text x="188" y="544.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">DataGridView Leaderboard</text><text x="188" y="554.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A"># | Player | Score | Level | Result | Time | Acc | Word</text><text x="188" y="564.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">(rows colored emerald=Win, coral=Loss)</text>
+  <rect x="44" y="614" width="96" height="24" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
+  <text x="92" y="628.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Export .txt</text>
+  <rect x="148" y="614" width="78" height="24" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="187" y="628.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Clear</text>
+  <rect x="242" y="614" width="90" height="24" rx="4" fill="#C7D2FE" stroke="#4338CA" stroke-width="1.2"/>
+  <text x="287" y="628.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="500" fill="#0F172A">Back</text>
+  <rect x="378" y="402" width="324" height="248" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <rect x="378" y="402" width="324" height="24" rx="4" fill="#1E293B"/>
+  <text x="388" y="418" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#FFFFFF">5. SettingsForm (560 × 470)</text>
+  <circle cx="690" cy="414" r="4" fill="#EF4444"/>
+  <rect x="404" y="444" width="272" height="24" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+  <text x="540" y="458.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Default Player Name  [ TextBox ]</text>
+  <rect x="404" y="476" width="272" height="24" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+  <text x="540" y="490.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Difficulty Level  [ Easy / Medium / Hard ]</text>
+  <rect x="404" y="508" width="272" height="24" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="540" y="522.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Word Category  [ All / Topics... ]</text>
+  <rect x="404" y="540" width="272" height="20" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="540" y="552.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">[x] Enable WAV Sound Effects</text>
+  <rect x="404" y="565" width="272" height="20" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="540" y="577.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">[x] Enable Countdown Timer</text>
+  <rect x="404" y="590" width="272" height="18" rx="4" fill="#E0E7FF" stroke="#6366F1" stroke-width="1.2"/>
+  <text x="540" y="601.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="500" fill="#0F172A">Live Preset Summary Label</text>
+  <rect x="404" y="616" width="86" height="22" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
+  <text x="447" y="629.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">Save</text>
+  <rect x="497" y="616" width="86" height="22" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/>
+  <text x="540" y="629.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">Defaults</text>
+  <rect x="590" y="616" width="86" height="22" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="633" y="629.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="500" fill="#0F172A">Cancel</text>
+  <rect x="732" y="402" width="320" height="248" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <rect x="732" y="402" width="320" height="24" rx="4" fill="#1E293B"/>
+  <text x="742" y="418" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#FFFFFF">6. RulesForm / AlgoStatsForm</text>
+  <circle cx="1040" cy="414" r="4" fill="#EF4444"/>
+  <rect x="750" y="440" width="138" height="74" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="819" y="469.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Card 1:</text><text x="819" y="479.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Core Objective</text><text x="819" y="490.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">&amp; Rules</text>
+  <rect x="896" y="440" width="138" height="74" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
+  <text x="965" y="469.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Card 2:</text><text x="965" y="479.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Victory &amp; Defeat</text><text x="965" y="490.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Conditions</text>
+  <rect x="750" y="522" width="138" height="78" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+  <text x="819" y="553.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Card 3:</text><text x="819" y="563.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Difficulty &amp;</text><text x="819" y="574.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Scoring Formula</text>
+  <rect x="896" y="522" width="138" height="78" rx="4" fill="#CFFAFE" stroke="#0E7490" stroke-width="1.2"/>
+  <text x="965" y="553.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Card 4:</text><text x="965" y="563.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Controls, Hints</text><text x="965" y="574.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">&amp; Undo Stack</text>
+  <rect x="834" y="612" width="116" height="24" rx="4" fill="#C7D2FE" stroke="#4338CA" stroke-width="1.2"/>
+  <text x="892" y="626.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="500" fill="#0F172A">Back to Menu</text>
+</svg>

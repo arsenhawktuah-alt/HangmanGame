@@ -1,0 +1,7 @@
+player,score,difficulty,result,errors,time_sec,accuracy,word
+Amina,985,Hard,Win,1,38,88.9,DIJKSTRA
+Timur,760,Medium,Win,1,46,85.7,POINTER
+Dana,640,Medium,Win,2,59,75.0,STRING
+Miras,520,Easy,Win,0,29,100.0,ARRAY
+Sara,190,Hard,Loss,5,84,44.4,RECURSION
+Ali,845,Hard,Win,2,51,80.0,COMPILER

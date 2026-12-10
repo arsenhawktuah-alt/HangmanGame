@@ -1,0 +1,927 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research-Oriented Study (ROS) — Hangman: Algorithmic Edition</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 2.54cm;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      color: #000000;
+    }
+  }
+  @page :first {
+    @bottom-center {
+      content: none;
+    }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 2.0;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+    text-align: justify;
+  }
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+  .sec-block {
+    margin-top: 10pt;
+  }
+  /* Title Page */
+  .title-page {
+    text-align: center;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 24.0cm;
+  }
+  .tp-top p {
+    text-indent: 0;
+    text-align: center;
+    margin: 3pt 0;
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .tp-top .tp-sub {
+    font-weight: normal;
+    text-transform: none;
+  }
+  .tp-mid {
+    margin: 1.4cm 0;
+  }
+  .tp-mid .tp-label {
+    font-size: 13pt;
+    font-weight: bold;
+    letter-spacing: 0.5pt;
+    margin-bottom: 8pt;
+    text-indent: 0;
+    text-align: center;
+  }
+  .tp-mid .tp-subject {
+    font-size: 12pt;
+    margin-bottom: 14pt;
+    text-indent: 0;
+    text-align: center;
+  }
+  .tp-mid h1 {
+    font-size: 15.5pt;
+    font-weight: bold;
+    line-height: 1.38;
+    margin: 10pt 0;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .tp-mid .tp-game {
+    font-size: 13.5pt;
+    font-weight: bold;
+    margin-top: 8pt;
+    text-indent: 0;
+    text-align: center;
+  }
+  .tp-meta {
+    width: 68%;
+    margin-left: auto;
+    text-align: left;
+    line-height: 1.6;
+    font-size: 12pt;
+  }
+  .tp-meta p {
+    text-indent: 0;
+    text-align: left;
+    margin: 3pt 0;
+  }
+  .tp-bottom p {
+    text-indent: 0;
+    text-align: center;
+    font-weight: bold;
+    margin: 0;
+  }
+  /* Headings */
+  h2 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: left;
+    margin: 6pt 0 2pt 0;
+    line-height: 1.45;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h2.center-title {
+    text-align: center;
+    margin-bottom: 10pt;
+  }
+  h3 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    font-weight: bold;
+    text-align: left;
+    margin: 4pt 0 1pt 0;
+    line-height: 1.45;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p {
+    text-indent: 1.27cm;
+    margin: 0;
+    orphans: 2;
+    widows: 2;
+  }
+  p.no-indent {
+    text-indent: 0;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9.8pt;
+  }
+  ul, ol {
+    margin: 1pt 0 3pt 0;
+    padding-left: 1.6cm;
+    line-height: 1.65;
+  }
+  li {
+    margin: 0;
+    text-align: justify;
+  }
+  /* Table of Contents */
+  .toc-table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.38;
+    font-size: 11pt;
+  }
+  .toc-table a {
+    color: #000000;
+    text-decoration: none;
+  }
+  .toc-table td {
+    border: none;
+    padding: 2pt 2pt;
+    vertical-align: bottom;
+    border-bottom: 0.4pt dotted #AAAAAA;
+  }
+  .toc-table td.toc-sub {
+    padding-left: 0.85cm;
+  }
+  .toc-table td.toc-pg {
+    width: 1.1cm;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .toc-table tr.toc-major td {
+    font-weight: bold;
+    padding-top: 4.5pt;
+  }
+  /* Data Tables */
+  .table-caption {
+    text-indent: 0;
+    text-align: left;
+    font-size: 10pt;
+    font-weight: bold;
+    line-height: 1.25;
+    margin: 5pt 0 2pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    line-height: 1.2;
+    margin-bottom: 5pt;
+    text-align: left;
+  }
+  table.data-table thead {
+    display: table-header-group;
+  }
+  table.data-table th, table.data-table td {
+    border: 0.6pt solid #000000;
+    padding: 2.2pt 3.8pt;
+    vertical-align: top;
+  }
+  table.data-table th {
+    background-color: #EAEAEA;
+    font-weight: bold;
+    text-align: center;
+  }
+  table.data-table tr {
+    break-inside: avoid;
+  }
+  table.data-table code {
+    font-size: 7.8pt;
+  }
+  /* Figures */
+  figure {
+    margin: 6pt 0 8pt 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    max-height: 18.8cm;
+    height: auto;
+    border: 0.6pt solid #888888;
+    display: block;
+    margin: 0 auto;
+  }
+  figure.tall img {
+    max-height: 21.4cm;
+  }
+  figure.half img {
+    max-height: 9.2cm;
+  }
+  .fig-pair {
+    display: flex;
+    gap: 8pt;
+    align-items: flex-start;
+    margin: 5pt 0 6pt 0;
+    break-inside: avoid;
+  }
+  .fig-pair figure {
+    flex: 1;
+    margin: 0;
+  }
+  .fig-pair figure img {
+    width: 100%;
+    max-height: 6.2cm;
+    object-fit: contain;
+  }
+  figcaption {
+    font-size: 9pt;
+    font-style: italic;
+    line-height: 1.22;
+    margin-top: 3pt;
+    text-align: center;
+    text-indent: 0;
+  }
+  /* Code blocks (Appendices) */
+  pre.code-block {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.2pt;
+    line-height: 1.24;
+    background: #F6F7F9;
+    border: 0.75pt solid #BBBBBB;
+    padding: 6pt 8pt;
+    margin: 5pt 0 8pt 0;
+    white-space: pre-wrap;
+    text-align: left;
+    break-inside: avoid;
+  }
+  /* Formula block */
+  .formula {
+    text-indent: 0;
+    text-align: center;
+    font-style: italic;
+    margin: 2pt 0;
+    line-height: 1.45;
+  }
+  /* APA References */
+  p.apa-ref {
+    text-indent: -1.27cm;
+    padding-left: 1.27cm;
+    line-height: 1.6;
+    font-size: 11pt;
+    margin-bottom: 4pt;
+    text-align: left;
+  }
+  .placeholder {
+    background-color: #FFF9C4;
+    padding: 0 2pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== TITLE PAGE (Page 1, unnumbered) ==================== -->
+<div class="title-page">
+  <div class="tp-top">
+    <p>Ministry of Science and Higher Education of the Republic of Kazakhstan</p>
+    <p>Kenzhegali Sagadiyev University of International Business (UIB)</p>
+    <p class="tp-sub">Department of Information Technology</p>
+  </div>
+
+  <div class="tp-mid">
+    <p class="tp-label">RESEARCH-ORIENTED STUDY (ROS)</p>
+    <p class="tp-subject">Subject: “Algorithmization and Programming in C++”<br>Project 2 (CSK-2)</p>
+    <h1>Development of a Computer Game in C++ Using Windows Forms</h1>
+    <p class="tp-game">Topic: “Hangman: Algorithmic Edition”</p>
+  </div>
+
+  <div class="tp-meta">
+    <p><strong>Completed by:</strong> Yerakhan Arsen, Bayanbaev Olzhas</p>
+    <p><strong>Group:</strong> ______________</p>
+    <p><strong>Specialty:</strong> ____________________________</p>
+    <p><strong>Instructor:</strong> Maken Marzhan</p>
+  </div>
+
+  <div class="tp-bottom">
+    <p>Almaty, 2026</p>
+  </div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS (Page 2) ==================== -->
+<div class="page-break">
+  <h2 class="center-title">Table of Contents</h2>
+  <table class="toc-table">
+    <tr class="toc-major"><td><a href="#sec-intro">Introduction</a></td><td class="toc-pg">3</td></tr>
+    <tr class="toc-major"><td><a href="#sec-lit">1. Review of the Literature and Existing Solutions</a></td><td class="toc-pg">4</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-lit1">1.1 Theoretical Foundations of Computer Games and Game Loops</a></td><td class="toc-pg">4</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-lit2">1.2 Game Development in C++ and Windows Forms</a></td><td class="toc-pg">4</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-lit3">1.3 Comparative Analysis of Existing Counterparts</a></td><td class="toc-pg">5</td></tr>
+    <tr class="toc-major"><td><a href="#sec-meth">2. Research Methodology</a></td><td class="toc-pg">5</td></tr>
+    <tr class="toc-major"><td><a href="#sec-conc">3. Game Concept</a></td><td class="toc-pg">6</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-conc1">3.1 Core Concept, Rules, Scoring, and Controls</a></td><td class="toc-pg">6</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-conc2">3.2 Finite Game States</a></td><td class="toc-pg">7</td></tr>
+    <tr class="toc-major"><td><a href="#sec-des">4. Game Design</a></td><td class="toc-pg">7</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-des1">4.1 Problem Statement</a></td><td class="toc-pg">7</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-des2">4.2 Algorithms and Course Data Structure Integration</a></td><td class="toc-pg">8</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-des3">4.3 Interface Design and Window Architecture</a></td><td class="toc-pg">8</td></tr>
+    <tr class="toc-major"><td><a href="#sec-tech">5. Technical Implementation</a></td><td class="toc-pg">9</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-tech1">5.1 Development Environment and Project Structure</a></td><td class="toc-pg">9</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-tech2">5.2 Persistent File Storage and Error Handling</a></td><td class="toc-pg">9</td></tr>
+    <tr><td class="toc-sub"><a href="#sec-tech3">5.3 Sorting and Searching Implementations</a></td><td class="toc-pg">10</td></tr>
+    <tr class="toc-major"><td><a href="#sec-test">6. Game Testing</a></td><td class="toc-pg">10</td></tr>
+    <tr class="toc-major"><td><a href="#sec-res">7. Results and Analysis</a></td><td class="toc-pg">11</td></tr>
+    <tr class="toc-major"><td><a href="#sec-disc">8. Discussion of Results</a></td><td class="toc-pg">13</td></tr>
+    <tr class="toc-major"><td><a href="#sec-concl">Conclusion</a></td><td class="toc-pg">14</td></tr>
+    <tr class="toc-major"><td><a href="#sec-ref">List of References</a></td><td class="toc-pg">15</td></tr>
+    <tr class="toc-major"><td><a href="#app-a">Appendix A. Main Algorithm Flowchart (draw.io)</a></td><td class="toc-pg">16</td></tr>
+    <tr class="toc-major"><td><a href="#app-b">Appendix B. Screen and State Transition Diagram</a></td><td class="toc-pg">17</td></tr>
+    <tr class="toc-major"><td><a href="#app-c">Appendix C. Interface Wireframe Mockups</a></td><td class="toc-pg">17</td></tr>
+    <tr class="toc-major"><td><a href="#app-d">Appendix D. Screenshots of Implemented Windows Forms</a></td><td class="toc-pg">18</td></tr>
+    <tr class="toc-major"><td><a href="#app-e">Appendix E. Key C++ Source Code Snippets</a></td><td class="toc-pg">22</td></tr>
+    <tr class="toc-major"><td><a href="#app-f">Appendix F. User Manual</a></td><td class="toc-pg">24</td></tr>
+    <tr class="toc-major"><td><a href="#app-g">Appendix G. Pilot Usability Survey Instrument and Log Sheet</a></td><td class="toc-pg">24</td></tr>
+    <tr class="toc-major"><td><a href="#app-h">Appendix H. Practical Assignment-1 — Bonus Flowchart №1 (Cafe)</a></td><td class="toc-pg">25</td></tr>
+  </table>
+</div>
+
+<!-- ==================== INTRODUCTION ==================== -->
+<div class="page-break" id="sec-intro">
+  <h2>Introduction</h2>
+  <p>Computer games provide an ideal practical context for consolidating computer science fundamentals because even a compact desktop title combines state management, event-driven graphics, input validation, algorithms, and file persistence. This Research-Oriented Study (ROS) presents the design, implementation, and verification of <em>Hangman: Algorithmic Edition</em>, built in Visual Studio Community using native ISO C++17 paired with C++/CLI and .NET Framework 4.8 Windows Forms. Moving beyond basic console versions, the application delivers seven graphical forms, GDI+ vector gallows rendering, synthesized WAV audio, three difficulty levels, countdown timing, FIFO hints, LIFO undo, fault-tolerant CSV/TXT/log/binary storage, and a live Algorithms Inspector exposing every structure taught across Lectures 2–14 of the course (Maken, 2026).</p>
+  <p><strong>Relevance and target audience.</strong> Students often encounter searching, sorting, stacks, queues, hash tables, binary search trees, and graph algorithms as isolated console tasks. Integrating them directly into a playable word puzzle demonstrates why algorithmic design matters in interactive software while reinforcing a curated 48-term computer science dictionary. The primary audience comprises university and high-school learners studying C++, casual puzzle players preferring quick offline rounds (90–150 s), and instructors evaluating C++/CLI desktop projects.</p>
+  <p><strong>Research problem, objective, and goals.</strong> The study examines how structured state-machine control, calibrated difficulty parameterization, and transparent algorithmic feedback affect the reliability, responsiveness, and clarity of a C++/CLI Windows Forms Hangman application. The <em>objective</em> is to design, build, and verify a complete, error-tolerant desktop game integrating all core course topics. Specific goals include: (1) reviewing game-loop theory, C++/CLI architecture, and existing word-puzzle counterparts; (2) defining game rules, scoring, controls, and finite game states; (3) producing editable draw.io flowcharts, state transitions, and wireframes; (4) engineering a decoupled native C++17 engine (<code>GameEngine</code>) and a seven-form Windows Forms GUI with original artwork and sound; and (5) executing repeatable functional, algorithmic, fault-tolerance, and visual QA tests plus preparing a reproducible peer-evaluation sheet.</p>
+  <p><strong>Object, subject, research question, and hypothesis.</strong> The <em>object</em> is the software engineering process of creating desktop games in C++; the <em>subject</em> is the integration of finite state machines, classic data structures, sorting/searching algorithms, persistence, and event-driven UI controls inside <em>Hangman</em>. <em>Research question:</em> Does pairing three calibrated difficulty presets, streak-and-speed scoring, color-coded audiovisual feedback, and bounded FIFO hint / LIFO undo tools yield a more reliable and informative desktop architecture than a fixed-rule baseline? <em>Hypothesis:</em> Enforcing explicit finite states, parameterized difficulty multipliers, dedicated data structures for hints/undo/lookup, and validated file I/O will achieve verifiable correctness and superior feature clarity relative to minimal text-based counterparts. Practically, the compiled Windows executable runs standalone while opening cleanly via <code>HangmanGame.sln</code>.</p>
+</div>
+
+<!-- ==================== 1. LITERATURE REVIEW ==================== -->
+<div class="sec-block" id="sec-lit">
+  <h2>1. Review of the Literature and Existing Solutions</h2>
+  <h3 id="sec-lit1">1.1 Theoretical Foundations of Computer Games and Game Loops</h3>
+  <p>Schell (2019) defines a game through an elemental tetrad—mechanics, story/theme, aesthetics, and technology—all of which must reinforce one another for coherent player experience. In turn-based word puzzles such as Hangman, clear feedback, calibrated challenge, and predictable rule enforcement drive engagement far more than 3D visuals. At the software level, Nystrom (2014) contrasts continuous real-time game loops against event-driven update cycles and formalizes the <em>State</em> pattern (finite state machine, FSM) so illegal transitions—such as guessing letters while paused or after losing—are blocked structurally rather than through tangled boolean checks.</p>
+
+  <h3 id="sec-lit2">1.2 Game Development in C++ and Windows Forms</h3>
+  <p>ISO C++ provides deterministic memory management, zero-cost abstractions, static typing, and full STL container/algorithm support (ISO, 2020; Stroustrup, 2014), making it ideal for self-contained algorithmic engines. On Windows, C++/CLI acts as an interoperable bridge connecting unmanaged ISO C++ classes to the .NET Framework Common Language Runtime (Microsoft Learn, 2024a). By isolating all domain logic in pure native C++17 (compiled with <code>CompileAsManaged=false</code>) and restricting Windows Forms to presentation, event binding, 1-second <code>Timer</code> ticks, and GDI+ custom drawing (Microsoft Learn, 2024b, 2024c), the project achieves clean separation of concerns, portable core logic, and fast automated native testing.</p>
+
+  <h3 id="sec-lit3">1.3 Comparative Analysis of Existing Counterparts</h3>
+  <p>Three representative counterparts plus traditional pen-and-paper play were evaluated (Table 1). Existing implementations typically force a trade-off between offline availability, modern visual feedback, flexible difficulty, and persistent analytics; none expose their underlying algorithms for educational inspection.</p>
+
+  <p class="table-caption">Table 1. Comparative Analysis of Existing Word-Guessing Counterparts</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:18%;">Counterpart</th>
+        <th style="width:15%;">Platform</th>
+        <th style="width:27%;">Key Strengths</th>
+        <th style="width:25%;">Main Limitations</th>
+        <th style="width:15%;">Design Lesson</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Pen &amp; Paper Hangman</td><td>Analog</td><td>Zero setup, flexible custom topics, no ads.</td><td>No score tracking, no timer, manual error counting.</td><td>Preserve instant readability of tiles &amp; gallows.</td></tr>
+      <tr><td>Hangman Free (Mobile)</td><td>Android / iOS</td><td>Polished UI, sound effects, category packs, hints.</td><td>Intrusive ads, single difficulty curve, no keyboard play.</td><td>Include ad-free offline audio, topics &amp; hints.</td></tr>
+      <tr><td>Wordle (NYT)</td><td>Web browser</td><td>Crisp color-coded keyboard feedback, fast loop.</td><td>One puzzle/day, fixed 5-letter mode, no undo/timer.</td><td>Adopt high-contrast green/coral keyboard tiles.</td></tr>
+      <tr><td>Online Edu Quizzes</td><td>Web portals</td><td>Vocabulary reinforcement for students.</td><td>Requires internet, no local CSV/binary history.</td><td>Bundle offline CS lexicon &amp; persistent records.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 2. RESEARCH METHODOLOGY ==================== -->
+<div class="sec-block" id="sec-meth">
+  <h2>2. Research Methodology</h2>
+  <p>The project followed an iterative, modular software development lifecycle spanning five phases: (1) requirements analysis of the Project 2 (CSK-2) specification and Lectures 2–14; (2) architectural &amp; visual design using draw.io ISO 5807 flowcharts, screen maps, and wireframes; (3) incremental implementation of the native C++17 <code>GameEngine</code> and procedural asset generators; (4) C++/CLI Windows Forms GUI construction and compilation under MSBuild (<code>Release|x64</code>); and (5) two-stage verification. Stage 1 combined 14 automated native unit-test suites (18 assertions/rows covering sorting, searching, FSM states, pointers, recursion, stack, circular queue, graphs, and corrupt-file recovery) with standalone executable smoke-testing and visual screenshot inspection of all seven forms (Table 2). Stage 2 specifies a 5-point Likert usability questionnaire and timed task sheet for 3–5 peer playtesters (Appendix G); to maintain strict academic integrity, human-subject data were not fabricated prior to live classroom defense.</p>
+
+  <p class="table-caption">Table 2. Game Evaluation Criteria and Target Thresholds</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:22%;">Criterion</th>
+        <th style="width:26%;">Measurement Indicator</th>
+        <th style="width:26%;">Verification Method</th>
+        <th style="width:26%;">Target / Achieved</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Build integrity</td><td>Compiler errors &amp; warnings</td><td>MSBuild <code>Release|x64</code></td><td>0 errors, 0 warnings (Met)</td></tr>
+      <tr><td>Functional &amp; algo logic</td><td>Pass rate across test suites</td><td>Native <code>test_engine</code> runner</td><td>100% pass (20/20 cases Met)</td></tr>
+      <tr><td>Fault tolerance</td><td>Missing/corrupt disk files, invalid keys</td><td>Empty dir &amp; bad-CSV tests</td><td>Zero crashes; auto-seed (Met)</td></tr>
+      <tr><td>UI visual clarity</td><td>Overlaps, contrast, locale decimals</td><td>9 live PNG form captures</td><td>9/9 crisp &amp; accurate (Met)</td></tr>
+      <tr><td>Subjective usability</td><td>Clarity, speed, design (1–5 Likert)</td><td>3–5 peer survey (Appendix G)</td><td>&ge; 4.0 / 5.0 (Pending class test)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 3. GAME CONCEPT ==================== -->
+<div class="sec-block" id="sec-conc">
+  <h2>3. Game Concept</h2>
+  <h3 id="sec-conc1">3.1 Core Concept, Rules, Scoring, and Controls</h3>
+  <p><em>Hangman: Algorithmic Edition</em> is a single-player turn-based word-guessing game set against a modern dark-slate visual theme. At round start, the engine selects a secret English term (and accompanying definition clue) from a 48-entry dictionary spanning four categories: <em>Programming</em>, <em>Algorithms</em>, <em>Data Structures</em>, and <em>Countries</em> (or <em>All Topics</em>). Each letter appears as an empty rounded tile. Players guess one letter (<code>A–Z</code>) per move using either the on-screen 3-row QWERTY keyboard or physical keyboard keys. Matching letters reveal every occurrence simultaneously, color the key emerald, advance the streak counter <em>s</em>, and play <code>correct.wav</code>; misses draw the next GDI+ gallows segment, color the key coral, reset <em>s</em>, and play <code>wrong.wav</code>. Already guessed letters are rejected in O(1) time without penalty.</p>
+  <p>Hotkeys accelerate play: <code>F1</code> (or <em>Hint</em>) dequeues one staged clue from a 4-item FIFO queue (category, length, dictionary definition, and finally revealing an unguessed letter) at &minus;25 pts; <code>Ctrl+Z</code> (or <em>Undo</em>) pops the previous guess snapshot from a LIFO stack (up to 2 undos/round) at &minus;15 pts; <code>Esc</code> toggles Pause with an anti-peek overlay masking every letter tile as <code>?</code>. For each hit revealing <em>c</em> matching letters on streak <em>s</em> under difficulty multiplier <em>m</em>, the engine awards:</p>
+  <p class="formula">Gain = round( (50 &times; c + 15 &times; (s &minus; 1)) &times; m )</p>
+  <p class="no-indent">Misses subtract 10 pts (scores clamp safely at 0 via <code>ApplyScoreDelta()</code>). Victory triggers when zero hidden letters remain, adding <code>remainingTimeSec &times; 2 + (maxErrors &minus; errors) &times; 30</code> (or +40 flat when timer is off) and assigning a rank grade: <strong>S</strong> (accuracy &ge; 90% and errors &le; 1), <strong>A</strong> (&ge; 80%), <strong>B</strong> (&ge; 65%), <strong>C</strong> (&ge; 50%), or <strong>D</strong> (&lt; 50%). Defeat occurs when errors hit the stage limit or the countdown reaches <code>00:00</code> (grade <strong>F</strong>). Table 3 summarizes the three 1D-array difficulty presets.</p>
+
+  <p class="table-caption">Table 3. Difficulty Level Calibration (Stored in 1D Configuration Arrays)</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Difficulty</th>
+        <th>Index</th>
+        <th>Max Errors</th>
+        <th>Time Limit</th>
+        <th>Multiplier</th>
+        <th>Gallows Progression</th>
+        <th>Sample Words</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Easy</strong></td><td style="text-align:center;">0</td><td style="text-align:center;">8</td><td style="text-align:center;">150 s</td><td style="text-align:center;">&times;1.0</td><td>3 scaffold + 5 body steps</td><td><code>LOOP</code>, <code>TREE</code></td></tr>
+      <tr><td><strong>Medium</strong></td><td style="text-align:center;">1</td><td style="text-align:center;">6</td><td style="text-align:center;">120 s</td><td style="text-align:center;">&times;1.5</td><td>Pre-drawn scaffold + 6 body steps</td><td><code>POINTER</code>, <code>GREEDY</code></td></tr>
+      <tr><td><strong>Hard</strong></td><td style="text-align:center;">2</td><td style="text-align:center;">5</td><td style="text-align:center;">90 s</td><td style="text-align:center;">&times;2.0</td><td>Pre-drawn scaffold + 5 body steps</td><td><code>DIJKSTRA</code>, <code>RECURSION</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="sec-conc2">3.2 Finite Game States</h3>
+  <p>Round behavior is governed by <code>enum class GameState</code> (Table 4; visual map in Appendix B). Every mutation method validates the current state on entry so timers freeze during pause and post-round key presses cannot alter saved scores.</p>
+
+  <p class="table-caption">Table 4. Finite Game State Specification and Valid Transitions</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:14%;">State</th>
+        <th style="width:32%;">Active Behavior / Guards</th>
+        <th style="width:36%;">Permitted Outgoing Transitions</th>
+        <th style="width:18%;">Displayed Form</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>Menu</code></td><td>Idle; loads <code>settings.txt</code>, <code>records.csv</code>, <code>stats.bin</code>.</td><td>&rarr; <code>Playing</code> (New Game); open sub-forms; Exit.</td><td><code>MainMenuForm</code></td></tr>
+      <tr><td><code>Playing</code></td><td>1 s timer runs; accepts <code>A–Z</code>, Hint, Undo.</td><td>&rarr; <code>Paused</code>, <code>Victory</code>, <code>Defeat</code>, or restart <code>Playing</code>.</td><td><code>GameForm</code></td></tr>
+      <tr><td><code>Paused</code></td><td>Timer halted; guesses locked; tiles show <code>?</code>.</td><td>&rarr; <code>Playing</code> (Resume / Reset); &rarr; <code>Menu</code>.</td><td><code>GameForm</code></td></tr>
+      <tr><td><code>Victory</code></td><td>Saves record, updates BST &amp; <code>stats.bin</code>, plays <code>win.wav</code>.</td><td>&rarr; <code>Playing</code> (Play Again); Records; &rarr; <code>Menu</code>.</td><td><code>ResultForm</code></td></tr>
+      <tr><td><code>Defeat</code></td><td>Reveals word, saves record &amp; log, plays <code>lose.wav</code>.</td><td>&rarr; <code>Playing</code> (Play Again); Records; &rarr; <code>Menu</code>.</td><td><code>ResultForm</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 4. GAME DESIGN ==================== -->
+<div class="sec-block" id="sec-des">
+  <h2>4. Game Design</h2>
+  <h3 id="sec-des1">4.1 Problem Statement</h3>
+  <p><em>Inputs:</em> player display name (sanitized against empty input and CSV commas), selected difficulty and category, sound/timer flags, alphabetic character guesses (<code>A–Z</code>), Hint/Undo/Pause/Restart commands, leaderboard sort criterion, search queries, and external files (<code>words.csv</code>, <code>records.csv</code>, <code>settings.txt</code>, <code>stats.bin</code>). <em>Processing:</em> random filtered word draw, case normalization, O(1) duplicate filtering, pattern reveal, dynamic scoring, FSM transition detection, recursive status counting and move-log formatting, LIFO state rollback, FIFO clue dispatch, five comparison-counted sorting methods, Linear/Binary search, BST alphabetical indexing, and BFS/DFS/Dijkstra mastery graph traversal. <em>Outputs:</em> synchronized Windows Forms UI, GDI+ gallows and topic-graph drawings, WAV audio cues, updated persistent data files, append-only session logs, and formatted <code>.txt</code> leaderboard reports. The full ISO 5807 algorithm flowchart appears in Appendix A (with the bonus Practical Assignment-1 Cafe flowchart in Appendix H).</p>
+
+  <h3 id="sec-des2">4.2 Algorithms and Course Data Structure Integration</h3>
+  <p>Every lecture module from Lectures 2 through 14 (Maken, 2026; Cormen et al., 2022) maps to an active, non-trivial runtime component inside <code>HangmanCore</code>, summarized in Table 5 and inspectable live via <code>AlgoStatsForm</code> (key source excerpts in Appendix E).</p>
+
+  <p class="table-caption">Table 5. Traceability Matrix Mapping Course Lectures (2–14) to Active Game Code</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:11%;">Lecture</th>
+        <th style="width:27%;">Syllabus Topic</th>
+        <th style="width:31%;">Identifier(s) in <code>GameEngine</code></th>
+        <th style="width:31%;">Live Runtime Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Lec 2</td><td>I/O, variables, data types, math</td><td><code>Settings</code>, <code>GameState</code>, <code>ProcessGuess()</code></td><td>Multipliers, rounding, percentage accuracy.</td></tr>
+      <tr><td>Lec 3</td><td>Conditionals &amp; loops (<code>if/switch/for</code>)</td><td><code>ComputeGrade()</code>, <code>GameForm</code> layout loop</td><td>S–F rank ladder, FSM dispatch, QWERTY build.</td></tr>
+      <tr><td>Lec 4</td><td>1D/2D arrays &amp; linear iteration</td><td><code>DIFFICULTY_*[3]</code>, <code>letterUsed_[26]</code>, <code>KEYBOARD_LAYOUT[3][10]</code></td><td>Difficulty presets, used flags, 3-row keyboard.</td></tr>
+      <tr><td>Lec 5</td><td>Functions, parameters, strings</td><td><code>NormalizeName()</code>, <code>Trim()</code>, <code>BuildMaskedWord()</code></td><td>Sanitization, masking, reusable helpers.</td></tr>
+      <tr><td>Lec 6</td><td>Pointers, refs &amp; dynamic arrays</td><td><code>currentWordPtr_</code>, <code>ApplyScoreDelta(int*,int)</code>, <code>new[]/delete[]</code></td><td>Null-safe score clamping &amp; KPI aggregation.</td></tr>
+      <tr><td>Lec 7</td><td>Recursion &amp; singly linked list</td><td><code>CountRemainingLettersRec()</code>, <code>LogNode*</code>, <code>FormatMoveLogRec()</code></td><td>Hidden-letter count &amp; round move history.</td></tr>
+      <tr><td>Lec 8</td><td>Linear &amp; Binary Search</td><td><code>LinearSearchRecordsByName()</code>, <code>BinarySearchRecordExact()</code></td><td>Leaderboard filtering &amp; exact O(log <em>n</em>) lookup.</td></tr>
+      <tr><td>Lec 9</td><td>Elementary &amp; fast sorting</td><td>Bubble, Insertion, Selection, Merge, Shell sort</td><td>5 selectable leaderboard sort orders + cmp count.</td></tr>
+      <tr><td>Lec 10</td><td>Stacks (LIFO) &amp; Queues (FIFO)</td><td><code>MoveStack</code> (cap 32), circular <code>HintQueue</code> (cap 8)</td><td>Up to 2 Undos/round; 4-step staged hints.</td></tr>
+      <tr><td>Lec 11</td><td>File streams (text, append, binary)</td><td><code>words.csv</code>, <code>records.csv</code>, <code>settings.txt</code>, <code>game.log</code>, <code>stats.bin</code></td><td>Persistence, <code>ios::app</code> log, <code>ios::binary</code>, <code>tellg()</code>.</td></tr>
+      <tr><td>Lec 12</td><td>Hash tables &amp; Binary Search Tree</td><td><code>LetterHashTable</code> (13 buckets), <code>unordered_map</code>, <code>WordBST</code></td><td>Separate-chaining guesses, wins map, sorted words.</td></tr>
+      <tr><td>Lec 13</td><td>Graphs: BFS &amp; DFS</td><td><code>topicAdjList_</code>, <code>RunTopicBFS()</code>, <code>RunTopicDFS()</code></td><td>Unweighted 5-node topic dependency traversal.</td></tr>
+      <tr><td>Lec 14</td><td>Weighted graphs &amp; Dijkstra</td><td><code>RunMasteryDijkstra()</code> (min-heap + stale check)</td><td>Minimum-cost topic progression path &amp; drawing.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="sec-des3">4.3 Interface Design and Window Architecture</h3>
+  <p>Low-fidelity wireframes (Appendix C) were drafted before coding to guarantee consistent margins, clear visual hierarchy, dark-slate palette coherence (<code>#0F172A</code> canvas, <code>#1E293B</code> cards, indigo primary buttons, emerald wins/hits, coral losses/misses), and zero overlapping controls across all seven forms (Table 6). All graphical labels (<code>banner.png</code>, <code>victory.png</code>, <code>defeat.png</code>, <code>app_icon.png</code>) and PCM audio clips (<code>correct</code>, <code>wrong</code>, <code>win</code>, <code>lose</code>, <code>hint</code>, <code>click.wav</code>) were procedurally synthesized as original assets inside <code>resources\</code>.</p>
+
+  <p class="table-caption">Table 6. Architecture of Implemented Windows Forms</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:19%;">Form Class</th>
+        <th style="width:12%;">Size (px)</th>
+        <th style="width:69%;">Primary Controls and Functional Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>MainMenuForm</code></td><td style="text-align:center;">820&times;600</td><td>Banner PNG, player textbox, preset summary, binary stats bar, buttons: <em>New Game</em>, <em>Records</em>, <em>Rules</em>, <em>Settings</em>, <em>Inspector</em>, <em>Exit</em>.</td></tr>
+      <tr><td><code>GameForm</code></td><td style="text-align:center;">980&times;646</td><td>HUD bar, GDI+ gallows canvas + life pips, scaled word tiles, hint/wrong-letters strip, 2D QWERTY keyboard, Hint/Undo/Reset/Inspector actions, 1 s <code>Timer</code>, recursive move log.</td></tr>
+      <tr><td><code>ResultForm</code></td><td style="text-align:center;">580&times;505</td><td>Victory/Defeat badge, revealed word &amp; clue, 6 stat tiles (score, grade, accuracy, errors, time, difficulty), <em>Play Again</em>, <em>Records</em>, <em>Main Menu</em>.</td></tr>
+      <tr><td><code>RulesForm</code></td><td style="text-align:center;">760&times;560</td><td>Four color-accented instructional cards summarizing rules, win/loss conditions, scoring formula, and keyboard shortcuts.</td></tr>
+      <tr><td><code>SettingsForm</code></td><td style="text-align:center;">560&times;470</td><td>Default player name, difficulty dropdown, category filter, WAV sound and timer checkboxes, live preset preview, Save/Defaults/Cancel.</td></tr>
+      <tr><td><code>RecordsForm</code></td><td style="text-align:center;">900&times;595</td><td>1D-array KPI strip, 5-sort selector, search box with <em>Linear</em>/<em>Binary</em> buttons, comparison counter, styled <code>DataGridView</code>, Export <code>.txt</code>, Clear.</td></tr>
+      <tr><td><code>AlgoStatsForm</code></td><td style="text-align:center;">860&times;620</td><td>GDI+ 5-node weighted topic graph (green Dijkstra shortest path) plus scrollable live diagnostic dump of pointers, stack, queue, hash buckets, BST, BFS/DFS, and file sizes.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 5. TECHNICAL IMPLEMENTATION ==================== -->
+<div class="sec-block" id="sec-tech">
+  <h2>5. Technical Implementation</h2>
+  <h3 id="sec-tech1">5.1 Development Environment and Project Structure</h3>
+  <p>The solution (<code>HangmanGame.sln</code>) was built with Visual Studio Community 2026 (MSBuild 18.13.1, MSVC toolset <code>v145</code>, <code>/std:c++17</code>, <code>/utf-8</code>, <code>NOMINMAX</code>, targeting .NET Framework 4.8 on Windows 11 x64; it can be retargeted to <code>v143</code> if opened in VS 2022). In <code>HangmanGame.vcxproj</code>, <code>GameEngine.cpp</code> is explicitly marked <code>&lt;CompileAsManaged&gt;false&lt;/CompileAsManaged&gt;</code> so native ISO C++ compiles cleanly without CLR overhead, while <code>Program.cpp</code> and the seven <code>*Form.h</code> headers compile with <code>/clr</code>. A post-build event mirrors <code>resources\</code> and <code>data\</code> beside <code>x64\Release\HangmanGame.exe</code>.</p>
+
+  <h3 id="sec-tech2">5.2 Persistent File Storage and Error Handling</h3>
+  <p>Five file artifacts operate inside <code>data\</code>: (1) <code>words.csv</code> (48 curated term/category/difficulty/clue records; auto-seeded if absent or empty); (2) <code>records.csv</code> (UTF-8 CSV leaderboard preloaded with 6 labeled sample baseline entries—<em>Amina, Ali, Timur, Dana, Miras, Sara</em>—so sorting/searching work immediately, resettable via <em>Clear Records</em>; wrapped in <code>try/catch</code> parsing that skips corrupted rows instead of crashing); (3) <code>settings.txt</code> (key-value preferences validated to legal index bounds); (4) <code>game.log</code> (chronological event trace appended via <code>std::ios::app</code>); and (5) <code>stats.bin</code> (fixed-size POD <code>BinaryStats</code> written/read with <code>std::ios::binary</code> and verified via <code>stream.gcount()</code>). File sizes shown in the Inspector use <code>seekg(0, ios::end)</code> and <code>tellg()</code>, and <code>ExportRecordsReport()</code> outputs a formatted plain-text summary.</p>
+
+  <h3 id="sec-tech3">5.3 Sorting and Searching Implementations</h3>
+  <p>Each sorting routine accepts a copy of <code>std::vector&lt;PlayerRecord&gt;</code> and returns its exact pairwise comparison count to the leaderboard status bar (Table 7). <code>BubbleSortRecordsByScoreDesc</code> includes an early-exit swapped flag for O(<em>n</em>) best-case behavior on already sorted scores; <code>MergeSortRecordsByAccuracyDesc</code> partitions recursively and merges stably; <code>ShellSortRecordsByScoreDesc</code> shrinks its gap by halving (<code>gap /= 2</code>). <code>BinarySearchRecordExact</code> sorts by case-folded player name first and uses overflow-safe <code>mid = left + (right - left) / 2</code>, returning the matched index or <code>&minus;1</code>.</p>
+
+  <p class="table-caption">Table 7. Time Complexity, Space Complexity, and Stability of Implemented Algorithms</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:27%;">Algorithm</th>
+        <th style="width:18%;">Sort / Query Key</th>
+        <th style="width:13%;">Best</th>
+        <th style="width:13%;">Average</th>
+        <th style="width:13%;">Worst</th>
+        <th style="width:8%;">Space</th>
+        <th style="width:8%;">Stable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Bubble Sort (early-exit)</td><td>Score &darr;</td><td>O(<em>n</em>)</td><td>O(<em>n</em>&sup2;)</td><td>O(<em>n</em>&sup2;)</td><td>O(1)</td><td>Yes</td></tr>
+      <tr><td>Insertion Sort</td><td>Name A&ndash;Z</td><td>O(<em>n</em>)</td><td>O(<em>n</em>&sup2;)</td><td>O(<em>n</em>&sup2;)</td><td>O(1)</td><td>Yes</td></tr>
+      <tr><td>Selection Sort</td><td>Time &uarr;</td><td>O(<em>n</em>&sup2;)</td><td>O(<em>n</em>&sup2;)</td><td>O(<em>n</em>&sup2;)</td><td>O(1)</td><td>No</td></tr>
+      <tr><td>Merge Sort</td><td>Accuracy &darr;</td><td>O(<em>n</em> log <em>n</em>)</td><td>O(<em>n</em> log <em>n</em>)</td><td>O(<em>n</em> log <em>n</em>)</td><td>O(<em>n</em>)</td><td>Yes</td></tr>
+      <tr><td>Shell Sort (<em>n</em>/2 gaps)</td><td>Score &darr;</td><td>O(<em>n</em> log <em>n</em>)</td><td>O(<em>n</em><sup>1.5</sup>)</td><td>O(<em>n</em>&sup2;)</td><td>O(1)</td><td>No</td></tr>
+      <tr><td>Linear Search</td><td>Name substring</td><td>O(1)</td><td>O(<em>n</em>)</td><td>O(<em>n</em>)</td><td>O(1)</td><td>N/A</td></tr>
+      <tr><td>Binary Search (sorted)</td><td>Exact name</td><td>O(1)</td><td>O(log <em>n</em>)</td><td>O(log <em>n</em>)</td><td>O(1)</td><td>N/A</td></tr>
+      <tr><td>BFS / DFS / Dijkstra</td><td>5-node topic graph</td><td colspan="3" style="text-align:center;">O(<em>V</em> + <em>E</em>) for BFS/DFS; O((<em>V</em> + <em>E</em>) log <em>V</em>) Dijkstra</td><td>O(<em>V</em>)</td><td>N/A</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 6. GAME TESTING ==================== -->
+<div class="sec-block" id="sec-test">
+  <h2>6. Game Testing</h2>
+  <p>Twenty verification cases organized into 16 test suites (14 automated native C++ suites in an isolated sandbox directory covering 18 rows, plus standalone executable launch TC-15 and live rendering of all 7 forms / 9 states TC-16) were executed against the compiled project—exceeding the minimum 7-test requirement. Every required area (startup, navigation, new round, input validation, scoring, victory, defeat, timeout, difficulty persistence, loading, restart/undo, and corrupt data) passed (Table 8).</p>
+
+  <p class="table-caption">Table 8. Executed Functional, Algorithmic, Fault-Tolerance, and UI Test Results</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:8%;">ID</th>
+        <th style="width:20%;">Scenario / Area</th>
+        <th style="width:26%;">Test Action / Input</th>
+        <th style="width:21%;">Expected Result</th>
+        <th style="width:18%;">Observed Output</th>
+        <th style="width:7%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>TC-01</td><td>Missing file recovery</td><td>Init engine on empty <code>data/</code></td><td>Seed 48 words; create 3 files</td><td>48 words; files created</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-02</td><td>Corrupted CSV row</td><td>Insert non-numeric score/errors</td><td>Skip bad row; load 4 valid</td><td>4 valid rows; no crash</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-03a</td><td>Bubble Sort (Score &darr;)</td><td>Sort 4 rows (400, 700, 820, 950)</td><td>Ali, Dana, Zara, Mira</td><td>Exact order (6 cmp; UI 15)</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-03b</td><td>Insertion Sort (Name &uarr;)</td><td>Sort 4 rows alphabetically A&ndash;Z</td><td>Ali, Dana, Mira, Zara</td><td>Exact order (6 cmp)</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-03c</td><td>Selection Sort (Time &uarr;)</td><td>Sort 4 rows by elapsed seconds</td><td>30 s first, 120 s last</td><td>Exact order (6 cmp)</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-03d</td><td>Merge Sort (Acc &darr;)</td><td>Sort 4 rows by accuracy %</td><td>100.0, 85.0, 77.8, 40.0%</td><td>Exact order (4 cmp)</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-03e</td><td>Shell Sort (Score &darr;)</td><td>Sort 4 rows via halving gaps</td><td>950 first, 400 last</td><td>Exact order (7 cmp)</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-04</td><td>Linear &amp; Binary Search</td><td>Linear <code>"an"</code>; Binary <code>"Mira"</code> / miss</td><td>idx 1; idx 2 &amp; &minus;1</td><td>idx=1; idx=2; miss=&minus;1</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-05</td><td>1D Array KPI stats</td><td>Stats on {400, 700, 820, 950}</td><td>min 400, max 950, avg 717.5</td><td>avg=717.5, min=400, max=950</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-06</td><td>Pointer safety guard</td><td><code>ApplyScoreDelta(nullptr,50)</code>; 10&minus;25</td><td>No fault; clamped at 0</td><td>Safe no-op; value = 0</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-07</td><td>Settings persistence</td><td>Save Hard/Algorithms/sound=off</td><td>Reloaded struct matches</td><td>Exact (5 lives, 90 s)</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-08</td><td>Play, Undo, Hint, Win</td><td><code>'1'</code>, dup hit, Undo, Hint, Pause, win</td><td>Reject bad/dup; freeze; save</td><td><code>RECURSION</code>, score=2068</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-09</td><td>Defeat by max errors</td><td>5 wrong letters on Hard</td><td><code>Defeat</code>, errors = 5</td><td>Defeat on <code>DIJKSTRA</code> (5/5)</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-10</td><td>Defeat by timeout</td><td>95 timer ticks on Hard (90 s)</td><td><code>Defeat</code>, timedOut = true</td><td>Defeat + timeout flag</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-11</td><td>Binary stats reload</td><td>Reload fresh engine from <code>stats.bin</code></td><td>Restore games, wins, best</td><td>games=3, wins=1, best=2068</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-12</td><td>BFS, DFS, Dijkstra</td><td>Traverse vertex 0 &rarr; 4</td><td>Optimal cost = 9</td><td>Cost=9 (0&rarr;1&rarr;2&rarr;3&rarr;4)</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-13</td><td>Circular Queue wrap</td><td>Enq 6, deq 4, enq 6, enq 9th</td><td>Wrap mod 8; block 9th</td><td>Size=8; overflow blocked</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-14</td><td>Report export &amp; size</td><td>Export <code>.txt</code>; inspect <code>tellg()</code></td><td>Readable file &gt; 200 B</td><td>Exported 937 bytes</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-15</td><td>Standalone <code>.exe</code> run</td><td>Launch <code>HangmanGame.exe</code> 1.5 s</td><td>Stays alive; clean exit</td><td>Alive=True; clean exit</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+      <tr><td>TC-16</td><td>All-form GUI capture</td><td>Render 7 forms (9 visual states)</td><td>Zero overlap; exact format</td><td>9/9 PNGs verified</td><td style="text-align:center;"><strong>PASS</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 7. RESULTS AND ANALYSIS ==================== -->
+<div class="sec-block" id="sec-res">
+  <h2>7. Results and Analysis</h2>
+  <p>The final solution compiled cleanly under Visual Studio Community 2026 (MSBuild 18.13.1, <code>Release|x64</code>) with exit code <code>0</code>, zero errors, and zero warnings, outputting <code>HangmanGame.exe</code> alongside <code>resources\</code> and <code>data\</code>. Figures 1 and 2 preview the core gameplay and leaderboard windows captured directly from the compiled executable; all remaining screens (Main Menu, Paused, Victory, Defeat, Rules, Settings, and Algorithms Inspector) appear at larger scale in Appendix D.</p>
+
+  <div class="fig-pair">
+    <figure>
+      <img src="../screenshots/02_GameForm_Active.png" alt="GameForm Active Gameplay">
+      <figcaption>Figure 1. Live <code>GameForm</code> during a Medium round: HUD, GDI+ gallows (3/6), word tiles, FIFO clue, QWERTY keyboard, and recursive move log.</figcaption>
+    </figure>
+    <figure>
+      <img src="../screenshots/07_RecordsForm.png" alt="RecordsForm Leaderboard">
+      <figcaption>Figure 2. Live <code>RecordsForm</code>: KPI bar (Average: 656.7 pts), Bubble Sort (15 cmp on 6 baseline rows), Linear/Binary search, and result grid.</figcaption>
+    </figure>
+  </div>
+
+  <p><strong>Algorithmic performance and comparison counts.</strong> On the 4-record vector (TC-03), recursive Merge Sort required only <strong>4 comparisons</strong> versus 6 for Bubble, Insertion, and Selection Sort and 7 for Shell Sort. On the 6-record baseline leaderboard (Figure 2; mean score 3940 / 6 = <strong>656.7 pts</strong>), Bubble Sort performed 15 pairwise comparisons, matching <em>n</em>(<em>n</em> &minus; 1) / 2 = 15. Binary Search (TC-04) located <code>"Mira"</code> at index <code>2</code> and returned <code>&minus;1</code> for <code>"Unknown"</code>. Dijkstra’s solver (TC-12) found the optimal mastery route <code>0 &rarr; 1 &rarr; 2 &rarr; 3 &rarr; 4</code> with total weight <strong>9</strong> (beating alternate routes costing 10 and 13).</p>
+
+  <p><strong>Defects caught and fixed during iterative QA.</strong> Six real issues surfaced and were resolved before final submission:</p>
+  <ol>
+    <li><em>C++/CLI property shadowing:</em> Inherited <code>Form::Font</code>, <code>Size</code>, and <code>Point</code> shadowed <code>System::Drawing</code> types (C2061/C2064); fixed via explicit <code>Drawing::</code> qualification.</li>
+    <li><em>WinForms mnemonic swallowing:</em> Single ampersands (<code>&amp;</code>) disappeared inside titles in <code>RulesForm</code>, <code>RecordsForm</code>, and <code>AlgoStatsForm</code>; fixed by setting <code>UseMnemonic = false</code>.</li>
+    <li><em>Locale decimal commas:</em> Russian Windows locale rendered commas (<code>&times;1,5</code>, <code>88,9%</code>) in English labels; standardized via <code>CultureInfo::InvariantCulture</code>.</li>
+    <li><em>Disabled wrong-key contrast:</em> Dark crimson keys (<code>#7F1D1D</code>) lowered legibility under WinForms disabled text rendering; lightened <code>KeyMiss</code> to <code>#D75252</code> and <code>KeyHit</code> to <code>#10B981</code>.</li>
+    <li><em>Custom .NET format specifier typo:</em> Screenshot inspection of <code>RecordsForm</code> caught <code>{4:0.1}</code> printing <code>Average: 6571 pts</code> (because <code>1</code> is treated as a literal character in .NET custom numeric formats, rounding 656.67 to 657 followed by <code>1</code>); fixed to <code>{4:0.0}</code>, rebuilt, and verified as <code>Average: 656.7 pts</code> (Figure 2).</li>
+    <li><em>SVG diagram coordinates under locale:</em> PowerShell <code>AppendFormat</code> wrote decimal commas in SVG <code>y</code> coordinates during the first render pass; fixed with <code>CultureInfo::InvariantCulture</code>.</li>
+  </ol>
+
+  <p class="table-caption">Table 9. Feature Comparison Between Hangman: Algorithmic Edition and Counterparts</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Pen &amp; Paper</th>
+        <th>Hangman Free</th>
+        <th>Wordle (NYT)</th>
+        <th>Online Quizzes</th>
+        <th>Our Game</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>100% offline &amp; ad-free</td><td>Yes</td><td>No (ads)</td><td>Partial</td><td>No</td><td><strong>Yes</strong></td></tr>
+      <tr><td>3 difficulty tiers &amp; multipliers</td><td>No</td><td>No</td><td>No</td><td>Rare</td><td><strong>Yes</strong></td></tr>
+      <tr><td>Mouse + keyboard + hotkeys</td><td>N/A</td><td>Touch only</td><td>Yes</td><td>Partial</td><td><strong>Yes</strong></td></tr>
+      <tr><td>Timer with anti-peek pause</td><td>No</td><td>No</td><td>No</td><td>Partial</td><td><strong>Yes</strong></td></tr>
+      <tr><td>FIFO Hint Queue &amp; LIFO Undo</td><td>Manual</td><td>Hint only</td><td>No</td><td>Hint only</td><td><strong>Yes</strong></td></tr>
+      <tr><td>CSV / TXT / log / binary storage</td><td>No</td><td>Limited</td><td>Cookie</td><td>No</td><td><strong>Yes</strong></td></tr>
+      <tr><td>5 Sorts + Linear/Binary Search</td><td>No</td><td>No</td><td>No</td><td>No</td><td><strong>Yes (cmp)</strong></td></tr>
+      <tr><td>Live Data Structures &amp; Dijkstra</td><td>No</td><td>No</td><td>No</td><td>No</td><td><strong>Yes (GDI+)</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 8. DISCUSSION OF RESULTS ==================== -->
+<div class="sec-block" id="sec-disc">
+  <h2>8. Discussion of Results</h2>
+  <p>Decoupling native ISO C++17 (<code>HangmanCore::GameEngine</code>) from managed Windows Forms (<code>HangmanApp::*Form</code>) was the decisive architectural strength of this project. It kept event handlers concise, guaranteed clean memory lifecycles via explicit destructors in <code>WordBST</code> and the linked-list move log plus paired <code>new[]</code>/<code>delete[]</code> aggregation, enabled rapid automated headless testing, and exceeded the initial 6-form baseline by adding the interactive <code>AlgoStatsForm</code> GDI+ Dijkstra visualizer and procedurally synthesized WAV cues. Equally valuable, visual screenshot QA caught real-world managed UI defects (locale commas, mnemonic stripping, and the <code>{4:0.1}</code> format literal) invisible to unit tests alone.</p>
+  <p><strong>Hypothesis evaluation.</strong> The <em>technical portion</em> of the hypothesis is <strong>confirmed</strong>: all 20 executed test cases passed (100%), validating FSM state safety (TC-08–TC-10), calibrated presets (TC-07–TC-09), dedicated O(1)/O(log <em>n</em>)/O(<em>n</em> log <em>n</em>) structures (TC-03, TC-04, TC-12, TC-13), and corrupt-file recovery (TC-01, TC-02, TC-11). The <em>subjective user-experience portion</em> is provisionally supported by feature comparison (Table 9) and awaits empirical scoring once 3–5 classmates complete the blank Appendix G survey during the live defense.</p>
+  <p><strong>Limitations and future work.</strong> Current constraints include: (1) pending live peer playtesting under the tight submission deadline; (2) single-byte ASCII representation inside <code>letterUsed_[26]</code> and <code>LetterHashTable</code>, limiting the lexicon to English; (3) Windows-only GUI binding via C++/CLI (though native <code>GameEngine</code> is cross-platform); and (4) matching BFS/DFS visitation order from node <code>0</code> due to edge insertion order on a compact 5-node graph. Planned extensions include UTF-32 Cyrillic (Russian/Kazakh) word packs, an in-app CRUD dictionary manager for <code>words.csv</code>, a local two-player custom-word mode, AVL tree balancing telemetry, and a cross-platform Qt or SDL2 frontend reusing <code>GameEngine</code> unchanged.</p>
+</div>
+
+<!-- ==================== CONCLUSION ==================== -->
+<div class="sec-block" id="sec-concl">
+  <h2>Conclusion</h2>
+  <p>This Research-Oriented Study presented the full engineering lifecycle of <em>Hangman: Algorithmic Edition</em> for Project 2 (CSK-2) of “Algorithmization and Programming in C++.” Every stated technical goal was fulfilled: counterparts were analyzed, rules/scoring/FSM states were formalized, four editable draw.io diagrams were produced, a decoupled native C++17 engine integrating all course lectures (Lectures 2–14) was paired with seven Windows Forms screens and original visual/audio assets, Visual Studio Community 2026 built <code>Release|x64</code> cleanly with zero errors or warnings, all 20 verification test cases passed, and six development/QA defects—including the <code>{4:0.1}</code> format-string anomaly—were resolved and re-verified.</p>
+  <p>The technical component of the hypothesis was empirically confirmed, while Appendix G provides an unfabricated evaluation sheet ready for 3–5 peer playtesters during live defense. Completing this project strengthened applied mastery of C++/CLI interoperability, GDI+ rendering, safe pointers and manual dynamic memory, recursion, linked lists, stacks, circular queues, separate-chaining hash tables, binary search trees, sorting and searching algorithms, graph BFS/DFS and Dijkstra, and resilient binary/CSV file I/O—resulting in a polished, offline, ad-free educational game ready for immediate demonstration.</p>
+</div>
+
+<!-- ==================== LIST OF REFERENCES (APA) ==================== -->
+<div class="page-break" id="sec-ref">
+  <h2>List of References</h2>
+  <p class="apa-ref">Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <em>Introduction to algorithms</em> (4th ed.). MIT Press. https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/</p>
+  <p class="apa-ref">International Organization for Standardization. (2020). <em>Programming languages — C++</em> (ISO/IEC Standard No. 14882:2020). https://www.iso.org/standard/79358.html</p>
+  <p class="apa-ref">Maken, M. B. (2026). <em>Algorithmization and programming in C++: Course lecture series (Lectures 2–14) &amp; Practical Assignment-1</em> [Unpublished lecture slides]. Kenzhegali Sagadiyev University of International Business (UIB), Department of Information Technology.</p>
+  <p class="apa-ref">Microsoft Learn. (2024a). <em>.NET programming with C++/CLI (Visual C++)</em>. Microsoft Corporation. https://learn.microsoft.com/en-us/cpp/dotnet/dotnet-programming-with-cpp-cli-visual-cpp</p>
+  <p class="apa-ref">Microsoft Learn. (2024b). <em>Windows Forms documentation for .NET Framework</em>. Microsoft Corporation. https://learn.microsoft.com/en-us/dotnet/desktop/winforms/</p>
+  <p class="apa-ref">Microsoft Learn. (2024c). <em>Graphics and drawing in Windows Forms (GDI+)</em>. Microsoft Corporation. https://learn.microsoft.com/en-us/dotnet/desktop/winforms/advanced/graphics-and-drawing-in-windows-forms</p>
+  <p class="apa-ref">Nystrom, R. (2014). <em>Game programming patterns</em>. Genever Benning. https://gameprogrammingpatterns.com/</p>
+  <p class="apa-ref">Schell, J. (2019). <em>The art of game design: A book of lenses</em> (3rd ed.). CRC Press / Taylor &amp; Francis. https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059</p>
+  <p class="apa-ref">Stroustrup, B. (2014). <em>Programming: Principles and practice using C++</em> (2nd ed.). Addison-Wesley Professional. https://www.stroustrup.com/programming.html</p>
+  <p class="no-indent" style="margin-top:12pt; font-size:10pt; line-height:1.45;"><em>Asset Attribution Note:</em> All graphical images (<code>banner.png</code>, <code>victory.png</code>, <code>defeat.png</code>, <code>app_icon.png</code>), sound effects (<code>correct.wav</code>, <code>wrong.wav</code>, <code>win.wav</code>, <code>lose.wav</code>, <code>hint.wav</code>, <code>click.wav</code>), and draw.io diagrams are original works procedurally generated specifically for this submission; no third-party copyrighted media assets were used.</p>
+</div>
+
+<div class="page-break" id="app-a">
+  <h2>Appendix A. Main Algorithm Flowchart (draw.io)</h2>
+  <p class="no-indent" style="font-size:10.5pt; line-height:1.4;">Editable source file: <code>diagrams/Flowchart_2_Hangman_Game.drawio</code> (also exported individually as PNG and PDF).</p>
+  <figure class="tall">
+    <img src="../diagrams/Flowchart_2_Hangman_Game.png" alt="Main Algorithm Flowchart">
+    <figcaption>Figure A1. ISO 5807 flowchart of the actual C++/CLI Hangman game logic (Flowchart №2).</figcaption>
+  </figure>
+</div>
+
+<!-- ==================== APPENDIX B: SCREEN TRANSITIONS ==================== -->
+<div class="page-break" id="app-b">
+  <h2>Appendix B. Screen and State Transition Diagram</h2>
+  <p class="no-indent" style="font-size:10.5pt; line-height:1.4;">Editable source file: <code>diagrams/Screen_Transitions_Diagram.drawio</code>.</p>
+  <figure>
+    <img src="../diagrams/Screen_Transitions_Diagram.png" alt="Screen Transition Diagram">
+    <figcaption>Figure B1. Navigation map connecting all seven Windows Forms and finite <code>GameState</code> states.</figcaption>
+  </figure>
+
+  <h2 id="app-c" style="margin-top:18pt;">Appendix C. Interface Wireframe Mockups</h2>
+  <p class="no-indent" style="font-size:10.5pt; line-height:1.4;">Editable source file: <code>diagrams/Interface_Mockups.drawio</code>.</p>
+  <figure>
+    <img src="../diagrams/Interface_Mockups.png" alt="Interface Mockups">
+    <figcaption>Figure C1. Low-fidelity wireframe mockups prepared for Section 4.3 interface planning.</figcaption>
+  </figure>
+</div>
+
+<!-- ==================== APPENDIX D: ALL FORM SCREENSHOTS ==================== -->
+<div class="page-break" id="app-d">
+  <h2>Appendix D. Screenshots of Implemented Windows Forms</h2>
+  <figure class="half">
+    <img src="../screenshots/01_MainMenuForm.png" alt="MainMenuForm">
+    <figcaption>Figure D1. <code>MainMenuForm</code> — Banner artwork, player name input, preset card, binary stats bar, and main navigation.</figcaption>
+  </figure>
+  <figure class="half">
+    <img src="../screenshots/02b_GameForm_Paused.png" alt="GameForm Paused">
+    <figcaption>Figure D2. <code>GameForm</code> (Paused state) — Timer frozen, gallows masked with frosted overlay, and letters hidden as <code>?</code>.</figcaption>
+  </figure>
+</div>
+
+<div class="page-break">
+  <figure class="half">
+    <img src="../screenshots/03_ResultForm_Victory.png" alt="ResultForm Victory">
+    <figcaption>Figure D3. <code>ResultForm</code> (Victory state) — Trophy badge, revealed word with definition, final score, grade B, and navigation.</figcaption>
+  </figure>
+  <figure class="half">
+    <img src="../screenshots/04_ResultForm_Defeat.png" alt="ResultForm Defeat">
+    <figcaption>Figure D4. <code>ResultForm</code> (Defeat state) — Game-over badge, revealed secret word, statistics grid, and Play Again option.</figcaption>
+  </figure>
+</div>
+
+<div class="page-break">
+  <figure class="half">
+    <img src="../screenshots/05_RulesForm.png" alt="RulesForm">
+    <figcaption>Figure D5. <code>RulesForm</code> — Structured instructional cards for rules, win/loss conditions, scoring formula, and controls.</figcaption>
+  </figure>
+  <figure class="half">
+    <img src="../screenshots/06_SettingsForm.png" alt="SettingsForm">
+    <figcaption>Figure D6. <code>SettingsForm</code> — Persistent player name, difficulty preset, category filter, sound/timer toggles, and live preview.</figcaption>
+  </figure>
+</div>
+
+<div class="page-break">
+  <figure>
+    <img src="../screenshots/08_AlgoStatsForm.png" alt="AlgoStatsForm">
+    <figcaption>Figure D7. <code>AlgoStatsForm</code> — Live GDI+ weighted topic mastery graph (Dijkstra shortest path highlighted in green) and live inspection of pointers, recursion, <code>MoveStack</code>, circular <code>HintQueue</code>, <code>LetterHashTable</code> buckets, <code>WordBST</code>, BFS/DFS, and file byte counts.</figcaption>
+  </figure>
+</div>
+
+<!-- ==================== APPENDIX E: KEY CODE SNIPPETS ==================== -->
+<div class="page-break" id="app-e">
+  <h2>Appendix E. Key C++ Source Code Snippets</h2>
+  <p class="no-indent" style="font-size:10.5pt; line-height:1.35;"><strong>Snippet E1.</strong> Safe pointer score modifier and recursive hidden-letter counter (<code>HangmanGame/GameEngine.cpp</code>):</p>
+<pre class="code-block">void GameEngine::ApplyScoreDelta(int* scorePtr, int delta) {
+    if (scorePtr == nullptr) return; // Safe nullptr check (Lecture 6)
+    *scorePtr += delta;
+    if (*scorePtr &lt; 0) *scorePtr = 0;
+}
+
+int GameEngine::CountRemainingLettersRec(const std::string&amp; masked, int length) {
+    if (length &lt;= 0) return 0; // Base case (Lecture 11)
+    int currentHidden = (masked[static_cast&lt;std::size_t&gt;(length - 1)] == '_') ? 1 : 0;
+    return currentHidden + CountRemainingLettersRec(masked, length - 1);
+}</pre>
+
+  <p class="no-indent" style="font-size:10.5pt; line-height:1.35;"><strong>Snippet E2.</strong> Circular FIFO <code>HintQueue</code> and separate-chaining polynomial hash function (<code>HangmanGame/GameEngine.cpp</code>):</p>
+<pre class="code-block">bool HintQueue::Enqueue(const std::string&amp; value) {
+    if (count_ == CAPACITY) return false;
+    data_[rearIndex_] = value;
+    rearIndex_ = (rearIndex_ + 1) % CAPACITY; // Modulo wrap-around (Lecture 12)
+    ++count_;
+    return true;
+}
+
+std::size_t LetterHashTable::HashKey(const std::string&amp; key, std::size_t bucketCount) {
+    std::size_t hash = 0;
+    for (unsigned char ch : key) hash = hash * 31 + ch;
+    return hash % bucketCount;
+}</pre>
+
+  <p class="no-indent" style="font-size:10.5pt; line-height:1.35;"><strong>Snippet E3.</strong> Iterative Binary Search with overflow-safe midpoint and Early-Stop Bubble Sort:</p>
+<pre class="code-block">int GameEngine::BinarySearchRecordExact(
+    const std::vector&lt;PlayerRecord&gt;&amp; sortedByName,
+    const std::string&amp; exactName, int&amp; outComparisons) {
+    outComparisons = 0;
+    std::string target = ToLowerAscii(Trim(exactName));
+    int left = 0, right = static_cast&lt;int&gt;(sortedByName.size()) - 1;
+    while (left &lt;= right) {
+        int mid = left + (right - left) / 2;
+        std::string midName = ToLowerAscii(sortedByName[static_cast&lt;std::size_t&gt;(mid)].playerName);
+        ++outComparisons;
+        if (midName == target) return mid;
+        if (midName &lt; target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
+
+int GameEngine::BubbleSortRecordsByScoreDesc(std::vector&lt;PlayerRecord&gt;&amp; list) {
+    int comparisons = 0, n = static_cast&lt;int&gt;(list.size());
+    for (int i = 0; i &lt; n - 1; ++i) {
+        bool swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; ++j) {
+            ++comparisons;
+            if (list[j].score &lt; list[j + 1].score) { std::swap(list[j], list[j + 1]); swapped = true; }
+        }
+        if (!swapped) break;
+    }
+    return comparisons;
+}</pre>
+
+  <p class="no-indent" style="font-size:10.5pt; line-height:1.35;"><strong>Snippet E4.</strong> Min-heap Dijkstra shortest difficulty-cost path solver (<code>HangmanGame/GameEngine.cpp</code>):</p>
+<pre class="code-block">using State = std::pair&lt;long long, int&gt;;
+std::priority_queue&lt;State, std::vector&lt;State&gt;, std::greater&lt;State&gt;&gt; minHeap;
+dist[startNode] = 0;
+minHeap.push({ 0, startNode });
+while (!minHeap.empty()) {
+    long long currentDist = minHeap.top().first;
+    int u = minHeap.top().second;
+    minHeap.pop();
+    if (currentDist != dist[u]) continue; // Skip stale heap entry (Lecture 14)
+    for (const WeightedEdge&amp; edge : topicWeightedGraph_[u]) {
+        if (edge.weight &lt; 0) continue;
+        long long candidate = currentDist + edge.weight;
+        if (candidate &lt; dist[edge.to]) {
+            dist[edge.to] = candidate;
+            parent[edge.to] = u;
+            minHeap.push({ candidate, edge.to });
+        }
+    }
+}</pre>
+</div>
+
+<!-- ==================== APPENDIX F & G: USER MANUAL + SURVEY ==================== -->
+<div class="page-break" id="app-f">
+  <h2>Appendix F. User Manual</h2>
+  <ol style="line-height:1.45; font-size:10.8pt;">
+    <li><strong>Opening in Visual Studio Community:</strong> Extract the submission archive, double-click <code>HangmanGame.sln</code>, select configuration <code>Release</code> and platform <code>x64</code>, and press <strong>F5</strong> (or <strong>Ctrl+F5</strong>) to build and run. Ensure the <em>Desktop development with C++</em> workload, <em>C++/CLI support</em>, and <em>.NET Framework 4.8 targeting pack</em> are installed.</li>
+    <li><strong>Running Standalone:</strong> Open <code>x64\Release\HangmanGame.exe</code> directly (keep the neighboring <code>data\</code> and <code>resources\</code> folders in the same directory).</li>
+    <li><strong>Configuring Preferences:</strong> From <code>MainMenuForm</code>, click <strong>Settings</strong> to choose your default player name, difficulty (<em>Easy</em>, <em>Medium</em>, or <em>Hard</em>), topic (<em>All</em>, <em>Programming</em>, <em>Algorithms</em>, <em>Data Structures</em>, or <em>Countries</em>), WAV sound toggle, and countdown timer toggle, then click <strong>Save Settings</strong>.</li>
+    <li><strong>Playing a Round:</strong> Enter your name and click <strong>New Game</strong>. Click letters on the QWERTY grid or press keys <code>A–Z</code>. Press <strong>F1</strong> (<em>Hint</em>) to dequeue up to 4 progressive hints (−25 pts each). Press <strong>Ctrl+Z</strong> (<em>Undo</em>) to revert up to 2 moves per round (−15 pts each). Press <strong>Esc</strong> (<em>Pause</em>) to pause/resume.</li>
+    <li><strong>Viewing Records &amp; Algorithms:</strong> Click <strong>Records</strong> to sort using Bubble, Insertion, Selection, Merge, or Shell sort, search using <em>Linear Search</em> (substring) or <em>Binary Search</em> (exact name), export <code>leaderboard_report.txt</code>, or reset scores. Click <strong>Algorithms Inspector</strong> to view the live Dijkstra mastery graph, BFS/DFS orders, hash-table buckets, BST words, stack/queue depth, and file sizes.</li>
+  </ol>
+
+  <h2 id="app-g" style="margin-top:16pt;">Appendix G. Pilot Usability Survey Instrument and Log Sheet</h2>
+  <p class="no-indent" style="font-size:10pt; line-height:1.35; margin-bottom:4pt;"><em>Instructions for Live Classroom Playtest (3–5 Participants):</em> Each participant plays one round on Medium and one on Hard, then rates items Q1–Q5 from <strong>1</strong> (Strongly Disagree) to <strong>5</strong> (Strongly Agree). Left blank prior to defense to preserve academic integrity (no fabricated responses).</p>
+  <ul style="font-size:9.8pt; line-height:1.35; margin-bottom:6pt;">
+    <li><strong>Q1 (Rule Clarity):</strong> The game rules, scoring formula, and screen labels were immediately clear.</li>
+    <li><strong>Q2 (Ease of Control):</strong> Guessing letters via both the QWERTY buttons and physical keyboard felt responsive.</li>
+    <li><strong>Q3 (Feedback &amp; Visuals):</strong> The gallows progression, hit/miss tile colors, and audio cues provided helpful feedback.</li>
+    <li><strong>Q4 (Difficulty &amp; Fairness):</strong> Difficulty presets, Hint Queue, and Undo Stack improved engagement and balance.</li>
+    <li><strong>Q5 (Overall Satisfaction):</strong> I would play this game again to practice course vocabulary or improve my rank.</li>
+  </ul>
+  <p class="table-caption">Table G1. Live Peer Playtesting and Usability Survey Record Sheet (To Be Completed by 3–5 Testers)</p>
+  <table class="data-table" style="font-size:9pt;">
+    <thead>
+      <tr>
+        <th>Tester ID</th>
+        <th>Difficulty</th>
+        <th>Outcome</th>
+        <th>Score</th>
+        <th>Errors</th>
+        <th>Time (s)</th>
+        <th>Q1</th>
+        <th>Q2</th>
+        <th>Q3</th>
+        <th>Q4</th>
+        <th>Q5</th>
+        <th style="width:20%;">Brief Comment</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>P1: ________</td><td>Med / Hard</td><td>W / L</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>P2: ________</td><td>Med / Hard</td><td>W / L</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>P3: ________</td><td>Med / Hard</td><td>W / L</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>P4: ________</td><td>Med / Hard</td><td>W / L</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>P5: ________</td><td>Med / Hard</td><td>W / L</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td colspan="3"><strong>Mean / Total</strong></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== APPENDIX H: PRACTICAL ASSIGNMENT-1 BONUS ==================== -->
+<div class="page-break" id="app-h">
+  <h2>Appendix H. Practical Assignment-1 — Bonus Flowchart №1 (Cafe)</h2>
+  <p class="no-indent" style="font-size:10.5pt; line-height:1.4;">Included to fulfill Flowchart №1 (Topic №4: <em>Cafe</em>) of <em>Practical Assignment-1: Developing Algorithm Flowcharts</em>. Editable source: <code>diagrams/Flowchart_1_Cafe_Order.drawio</code>.</p>
+  <figure class="tall">
+    <img src="../diagrams/Flowchart_1_Cafe_Order.png" alt="Cafe Order Flowchart">
+    <figcaption>Figure H1. ISO 5807 flowchart of the Cafe Order Processing and Discount Calculation algorithm (Flowchart №1).</figcaption>
+  </figure>
+</div>
+
+</body>
+</html>
